@@ -5,7 +5,7 @@ import {
   formatDuration,
   gradeAttempt,
   validateStudentName,
-} from "./quiz-engine.js?v=5";
+} from "./quiz-engine.js?v=6";
 import {
   DEFAULT_SUBJECT_ID,
   VALID_SUBJECT_IDS,
@@ -22,7 +22,7 @@ import {
   saveActiveSession,
   saveAttemptToHistory,
   saveLastStudentName,
-} from "./storage.js?v=5";
+} from "./storage.js?v=6";
 
 const SUBJECTS = {
   blockchain: {
@@ -869,6 +869,12 @@ function updateQuizProgress() {
   els.quizProgressBar.max = total;
   els.quizProgressBar.value = answered;
   els.navSummaryCount.textContent = `${answered}/${total}`;
+
+  const subEls = els.subjects[normalizeSubjectId(session.subjectId)];
+  if (subEls) {
+    subEls.navBadge.textContent = `${answered}/${total}`;
+    subEls.navBadge.hidden = false;
+  }
 }
 
 function renderQuestionGrid() {
