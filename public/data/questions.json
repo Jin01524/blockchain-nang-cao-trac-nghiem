@@ -1,0 +1,1042 @@
+[
+  {
+    "id": 1,
+    "question": "Bitcoin được thiết kế chủ yếu để giải quyết vấn đề nào?",
+    "options": {
+      "A": "Tạo NFT từ ảnh số",
+      "B": "Tự động biên dịch Smart Contract",
+      "C": "Quản lý danh tính nhân viên bằng RBAC",
+      "D": "Chuyển tiền trực tiếp không cần trung gian và ngăn chi tiêu hai lần"
+    },
+    "answer": "D",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Bitcoin ra đời nhằm giải quyết bài toán thanh toán ngang hàng trực tiếp không cần bên trung gian tin cậy và ngăn chặn chi tiêu hai lần (double-spending) thông qua sổ cái phân tán và Proof of Work."
+  },
+  {
+    "id": 2,
+    "question": "Node nào lưu lịch sử các trạng thái blockchain để phục vụ truy vấn lịch sử?",
+    "options": {
+      "A": "Light Node",
+      "B": "SPV Wallet Node",
+      "C": "Archive Node",
+      "D": "Mining Node chỉ tạo block"
+    },
+    "answer": "C",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Archive Node lưu trữ toàn bộ trạng thái lịch sử qua từng block, cho phép truy vấn trạng thái tại bất kỳ block nào trong quá khứ (khác với Light Node hoặc Full Node đã prune)."
+  },
+  {
+    "id": 3,
+    "question": "Điểm mở rộng nổi bật của Ethereum so với mục tiêu ban đầu của Bitcoin là gì?",
+    "options": {
+      "A": "Logic lập trình được thông qua Smart Contract",
+      "B": "Loại bỏ chữ ký số",
+      "C": "Thay mạng P2P bằng máy chủ trung tâm",
+      "D": "Không cần xác thực giao dịch"
+    },
+    "answer": "A",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Ethereum mở rộng blockchain từ sổ cái chuyển tiền đơn thuần của Bitcoin sang máy tính trạng thái toàn cầu với khả năng lập trình logic qua Smart Contract trên EVM."
+  },
+  {
+    "id": 4,
+    "question": "Wallet gửi lên mạng blockchain thông tin nào để xác thực một giao dịch đã ký?",
+    "options": {
+      "A": "Private key và seed phrase",
+      "B": "Chỉ số dư tài khoản",
+      "C": "Chỉ địa chỉ người nhận",
+      "D": "Dữ liệu giao dịch và chữ ký số"
+    },
+    "answer": "D",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Ví chỉ gửi dữ liệu giao dịch và chữ ký số (digital signature) được tạo từ private key lên mạng. Private key và seed phrase không bao giờ được gửi ra ngoài."
+  },
+  {
+    "id": 5,
+    "question": "Chữ ký số hỗ trợ kiểm tra thuộc tính nào của dữ liệu giao dịch?",
+    "options": {
+      "A": "Tính xác thực và toàn vẹn",
+      "B": "Khả năng hoàn phí gas",
+      "C": "Tính ẩn danh tuyệt đối",
+      "D": "Tốc độ truyền dữ liệu"
+    },
+    "answer": "A",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Chữ ký số giúp các node xác minh đúng chủ sở hữu private key (tính xác thực) và đảm bảo nội dung giao dịch không bị sửa đổi trên đường truyền (tính toàn vẹn)."
+  },
+  {
+    "id": 6,
+    "question": "Một node nhận giao dịch có dữ liệu người nhận khác với dữ liệu đã được ký. Giả sử chữ ký không đổi, node nên xử lý thế nào?",
+    "options": {
+      "A": "Từ chối vì chữ ký không xác minh được nội dung mới",
+      "B": "Tự sửa chữ ký để phù hợp với địa chỉ mới",
+      "C": "Chấp nhận nếu người nhận có số dư dương",
+      "D": "Chấp nhận nếu giao dịch được gửi qua nhiều peer"
+    },
+    "answer": "A",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Chữ ký số gắn chặt với hash của nội dung giao dịch gốc. Nếu địa chỉ người nhận bị thay đổi mà chữ ký giữ nguyên, quá trình xác minh chữ ký sẽ thất bại và node sẽ từ chối giao dịch."
+  },
+  {
+    "id": 7,
+    "question": "Trong mạng P2P, node thường thực hiện chuỗi thao tác nào khi nhận giao dịch hợp lệ?",
+    "options": {
+      "A": "Govern, Detect, Recover",
+      "B": "Compile, Deploy, Interact",
+      "C": "Receive, Verify, Broadcast",
+      "D": "Mint, Burn, Release"
+    },
+    "answer": "C",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Quy trình chuẩn của node P2P khi nhận giao dịch: nhận (Receive), kiểm tra tính hợp lệ về chữ ký/nonce/số dư (Verify) và lan truyền tới các peer khác (Broadcast)."
+  },
+  {
+    "id": 8,
+    "question": "Tại sao mempool của hai node có thể khác nhau tại cùng một thời điểm?",
+    "options": {
+      "A": "Mempool chỉ chứa block đã finality",
+      "B": "Mỗi node có một loại ETH riêng",
+      "C": "Mọi giao dịch được lưu ở một máy chủ duy nhất",
+      "D": "Độ trễ lan truyền giao dịch qua mạng"
+    },
+    "answer": "D",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Mạng P2P phân tán có độ trễ lan truyền và chính sách mempool khác nhau giữa các node, nên tại cùng một thời điểm danh sách giao dịch chờ có thể chưa đồng nhất."
+  },
+  {
+    "id": 9,
+    "question": "Mempool chứa loại dữ liệu nào?",
+    "options": {
+      "A": "Các giao dịch đã nhận và đang chờ được đưa vào block",
+      "B": "Danh sách private key của validator",
+      "C": "Toàn bộ trạng thái lịch sử của contract",
+      "D": "Các block đã đạt finality"
+    },
+    "answer": "A",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Mempool (Memory Pool) là vùng đệm tại node lưu các giao dịch hợp lệ đã nhận và đang chờ validator/miner chọn đưa vào block."
+  },
+  {
+    "id": 10,
+    "question": "Trong Ethereum Proof of Stake, ai được giao thức chọn để đề xuất block?",
+    "options": {
+      "A": "Người giữ NFT",
+      "B": "Oracle",
+      "C": "Validator",
+      "D": "Frontend developer"
+    },
+    "answer": "C",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Trong Ethereum Proof of Stake, các Validator (đã stake ETH) được giao thức chọn ngẫu nhiên theo epoch/slot để đề xuất và chứng thực block."
+  },
+  {
+    "id": 11,
+    "question": "Một giao dịch đã vào block, thực thi contract và bị revert do điều kiện kiểm tra thất bại. Nhận định nào đúng?",
+    "options": {
+      "A": "Các thay đổi storage trước lỗi luôn được giữ lại",
+      "B": "Các thay đổi do thực thi bị hoàn tác nhưng gas đã tiêu thụ vẫn mất",
+      "C": "Tất cả gas đã dùng được hoàn lại và block bị xóa",
+      "D": "Giao dịch không thể xuất hiện trong lịch sử blockchain"
+    },
+    "answer": "B",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Khi giao dịch bị revert, mọi thay đổi trạng thái (storage) được hoàn tác nguyên vẹn như trước khi chạy, nhưng lượng gas đã tiêu tốn cho các bước thực thi trước đó vẫn bị trừ vì validator đã tốn tài nguyên xử lý."
+  },
+  {
+    "id": 12,
+    "question": "Đặc trưng của mô hình UTXO là gì?",
+    "options": {
+      "A": "Mọi đầu ra cũ vẫn được chi tiêu lại",
+      "B": "Mỗi tài khoản có một bộ đếm nonce bắt buộc",
+      "C": "Mọi giao dịch chỉ ghi đè số dư tài khoản",
+      "D": "Đầu ra chưa chi tiêu được sử dụng làm đầu vào cho giao dịch mới"
+    },
+    "answer": "D",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Mô hình UTXO (Unspent Transaction Output) dùng các đầu ra chưa chi tiêu của giao dịch trước làm đầu vào cho giao dịch mới, tiêu thụ toàn bộ và tạo UTXO mới (bao gồm tiền thừa)."
+  },
+  {
+    "id": 13,
+    "question": "Account Model quản lý trạng thái tài sản chủ yếu theo cách nào?",
+    "options": {
+      "A": "Chỉ lưu danh sách chữ ký",
+      "B": "Duy trì tài khoản và cập nhật số dư",
+      "C": "Chỉ lưu lịch sử mempool",
+      "D": "Lưu riêng từng đầu ra chưa chi tiêu"
+    },
+    "answer": "B",
+    "topic": "Kiến trúc Blockchain & Giao dịch",
+    "explanation": "Account Model (như Ethereum) quản lý trực tiếp trạng thái từng tài khoản (số dư, nonce, storage) và cập nhật số dư khi giao dịch thực thi."
+  },
+  {
+    "id": 14,
+    "question": "ABI có vai trò gì khi ứng dụng tương tác với Smart Contract?",
+    "options": {
+      "A": "Chọn validator đề xuất block",
+      "B": "Lưu private key của người dùng",
+      "C": "Mô tả giao diện hàm và cách tương tác với contract",
+      "D": "Thay thế bytecode trong EVM"
+    },
+    "answer": "C",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "ABI (Application Binary Interface) định nghĩa chuẩn mã hóa/giải mã tên hàm, kiểu tham số và giá trị trả về để ứng dụng bên ngoài tương tác chính xác với bytecode của Smart Contract."
+  },
+  {
+    "id": 15,
+    "question": "Vì sao các node thực thi cùng giao dịch, cùng bytecode và cùng trạng thái đầu vào có thể đạt cùng kết quả?",
+    "options": {
+      "A": "Oracle gửi kết quả phép tính cho từng node",
+      "B": "EVM thực thi theo cùng bộ quy tắc xác định",
+      "C": "Mỗi node tự chọn kết quả ngẫu nhiên",
+      "D": "Frontend quyết định kết quả cho toàn mạng"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "EVM là môi trường thực thi tất định (deterministic): cùng một trạng thái đầu vào, cùng bytecode và dữ liệu giao dịch luôn cho ra kết quả giống hệt nhau trên mọi node."
+  },
+  {
+    "id": 16,
+    "question": "Thứ tự các bước thực hành Smart Contract trên Remix là gì?",
+    "options": {
+      "A": "Compile, Interact, Write, Deploy",
+      "B": "Interact, Deploy, Compile, Write",
+      "C": "Write, Compile, Deploy, Interact",
+      "D": "Deploy, Write, Interact, Compile"
+    },
+    "answer": "C",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Quy trình thực hành chuẩn trên Remix IDE: viết mã Solidity (Write) → biên dịch thành ABI/bytecode (Compile) → triển khai lên mạng/VM (Deploy) → gọi hàm tương tác (Interact)."
+  },
+  {
+    "id": 17,
+    "question": "Biến khai báo ở cấp contract, dùng để duy trì trạng thái lâu dài, thuộc nhóm nào?",
+    "options": {
+      "A": "Tham số calldata",
+      "B": "State variable",
+      "C": "Global variable có sẵn",
+      "D": "Local variable"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Biến khai báo ở cấp contract (ngoài mọi hàm) là State variable, được lưu bền vững trong storage của contract giữa các giao dịch."
+  },
+  {
+    "id": 18,
+    "question": "Biểu thức nào cho biết địa chỉ của bên gọi hàm hiện tại?",
+    "options": {
+      "A": "balance",
+      "B": "msg.sender",
+      "C": "msg.value",
+      "D": "block.timestamp"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Biến toàn cục msg.sender trả về địa chỉ (address) của tài khoản hoặc contract trực tiếp gọi hàm hiện tại."
+  },
+  {
+    "id": 19,
+    "question": "Kiểu dữ liệu Solidity nào biểu diễn một tập giá trị hữu hạn được định nghĩa trước?",
+    "options": {
+      "A": "enum",
+      "B": "string",
+      "C": "address",
+      "D": "bytes32"
+    },
+    "answer": "A",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "enum trong Solidity dùng để định nghĩa kiểu dữ liệu gồm tập hữu hạn các trạng thái/giá trị đặt tên sẵn (ví dụ: Pending, Approved, Rejected)."
+  },
+  {
+    "id": 20,
+    "question": "Tham số mảng chỉ cần đọc từ lời gọi external nên ưu tiên vùng dữ liệu nào?",
+    "options": {
+      "A": "event log",
+      "B": "calldata",
+      "C": "storage",
+      "D": "contract bytecode"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "calldata là vùng dữ liệu chỉ đọc, không sao chép vào memory, giúp tiết kiệm gas đáng kể cho tham số mảng/chuỗi từ lời gọi external."
+  },
+  {
+    "id": 21,
+    "question": "Vùng dữ liệu nào duy trì trạng thái contract qua nhiều giao dịch?",
+    "options": {
+      "A": "calldata",
+      "B": "storage",
+      "C": "stack",
+      "D": "memory"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "storage là vùng nhớ bền vững gắn với trạng thái on-chain của contract và được duy trì xuyên suốt qua các giao dịch."
+  },
+  {
+    "id": 22,
+    "question": "Đặc điểm của memory trong Solidity là gì?",
+    "options": {
+      "A": "Nhật ký sự kiện đã xác nhận",
+      "B": "Dữ liệu đầu vào chỉ đọc",
+      "C": "Dữ liệu tạm thời trong quá trình thực thi, không tự lưu lâu dài",
+      "D": "Dữ liệu được lưu bền vững giữa các giao dịch"
+    },
+    "answer": "C",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "memory là vùng nhớ tạm thời tồn tại trong vòng đời một lần gọi hàm/thực thi và tự giải phóng sau khi thực thi kết thúc."
+  },
+  {
+    "id": 23,
+    "question": "Struct có chức năng gì?",
+    "options": {
+      "A": "Chỉ định phiên bản compiler",
+      "B": "Phát thông báo vào transaction log",
+      "C": "Hạn chế quyền truy cập hàm",
+      "D": "Nhóm các thuộc tính liên quan thành kiểu dữ liệu tự định nghĩa"
+    },
+    "answer": "D",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "struct cho phép gom nhóm nhiều trường dữ liệu liên quan thuộc các kiểu khác nhau thành một kiểu dữ liệu cấu trúc tự định nghĩa."
+  },
+  {
+    "id": 24,
+    "question": "Vì sao một array có thể được kết hợp với mapping trong Solidity?",
+    "options": {
+      "A": "Để ngăn mọi giao dịch mất gas",
+      "B": "Để lưu danh sách khóa phục vụ việc duyệt các bản ghi",
+      "C": "Để mapping tự chuyển thành kiểu string",
+      "D": "Để thay thế constructor"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "mapping trong Solidity không lưu danh sách khóa và không duyệt trực tiếp được; kết hợp thêm một array lưu danh sách key giúp lặp qua toàn bộ bản ghi khi cần."
+  },
+  {
+    "id": 25,
+    "question": "Hàm cần được gọi trực tiếp trong contract hiện tại và contract con, nhưng không gọi được qua giao diện bên ngoài. Visibility phù hợp là gì?",
+    "options": {
+      "A": "internal",
+      "B": "private",
+      "C": "public",
+      "D": "external"
+    },
+    "answer": "A",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "internal cho phép gọi hàm từ bên trong contract hiện tại và các contract kế thừa (contract con), đồng thời ẩn khỏi giao diện gọi từ bên ngoài."
+  },
+  {
+    "id": 26,
+    "question": "Visibility nào giới hạn gọi trực tiếp một hàm trong chính contract khai báo nó?",
+    "options": {
+      "A": "private",
+      "B": "public",
+      "C": "external",
+      "D": "internal"
+    },
+    "answer": "A",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "private giới hạn phạm vi gọi trực tiếp chỉ bên trong chính contract khai báo hàm đó (contract con cũng không gọi trực tiếp được)."
+  },
+  {
+    "id": 27,
+    "question": "Một hàm chỉ tính kết quả từ tham số, cần được gọi trực tiếp trong contract con nhưng không công khai ra ngoài. Cặp từ khóa nào phù hợp nhất?",
+    "options": {
+      "A": "private pure",
+      "B": "internal pure",
+      "C": "public payable",
+      "D": "external view"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "internal đáp ứng yêu cầu gọi được ở contract con mà không lộ ra ngoài; pure phù hợp vì hàm chỉ tính toán từ tham số, không đọc hay ghi state."
+  },
+  {
+    "id": 28,
+    "question": "Một hàm chỉ đọc biến state và không thay đổi state nên được khai báo với mutability nào?",
+    "options": {
+      "A": "payable",
+      "B": "nonpayable dùng để ghi state",
+      "C": "pure",
+      "D": "view"
+    },
+    "answer": "D",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "view cho phép đọc biến state của contract nhưng cam kết không thay đổi trạng thái blockchain."
+  },
+  {
+    "id": 29,
+    "question": "Hàm deposit cần chấp nhận ETH gửi kèm. Từ khóa nào cần có?",
+    "options": {
+      "A": "payable",
+      "B": "pure",
+      "C": "private",
+      "D": "indexed"
+    },
+    "answer": "A",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "payable bắt buộc phải có trên hàm hoặc địa chỉ nếu muốn nhận ETH (msg.value > 0) gửi kèm trong giao dịch."
+  },
+  {
+    "id": 30,
+    "question": "Hàm pure có đặc điểm nào?",
+    "options": {
+      "A": "Đọc state nhưng không được thay đổi state",
+      "B": "Luôn cập nhật state khi được gọi",
+      "C": "Có thể nhận ETH gửi kèm",
+      "D": "Không đọc hoặc thay đổi state"
+    },
+    "answer": "D",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Hàm pure hoàn toàn không đọc và không sửa đổi bất kỳ biến state hay trạng thái môi trường chuỗi nào."
+  },
+  {
+    "id": 31,
+    "question": "Constructor có vai trò gì?",
+    "options": {
+      "A": "Tự động cấp quyền cho mọi địa chỉ",
+      "B": "Phát hiện giá thị trường",
+      "C": "Thực thi lại mỗi lần gọi hàm public",
+      "D": "Khởi tạo contract khi triển khai"
+    },
+    "answer": "D",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "constructor chạy duy nhất một lần tại thời điểm contract được triển khai (deploy) để thiết lập trạng thái khởi tạo như owner hay tham số ban đầu."
+  },
+  {
+    "id": 32,
+    "question": "assert() phù hợp nhất để kiểm tra loại điều kiện nào?",
+    "options": {
+      "A": "Điều kiện bất biến của logic nội bộ",
+      "B": "Địa chỉ frontend có HTTPS",
+      "C": "Giá gas có thấp hơn ngày hôm qua",
+      "D": "Tên người dùng nhập vào có đúng chính tả"
+    },
+    "answer": "A",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "assert() dùng để kiểm tra các bất biến nội bộ (invariants) hoặc lỗi logic không bao giờ được phép xảy ra trong mã đúng."
+  },
+  {
+    "id": 33,
+    "question": "require() thường được sử dụng với mục đích nào?",
+    "options": {
+      "A": "Kiểm tra điều kiện đầu vào hoặc quyền truy cập",
+      "B": "Lưu trữ tham số chỉ đọc",
+      "C": "Ghi nhật ký mà không kiểm tra điều kiện",
+      "D": "Chọn người đề xuất block"
+    },
+    "answer": "A",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "require() dùng phổ biến để kiểm tra điều kiện đầu vào từ người dùng, số dư, hoặc quyền truy cập (như msg.sender == owner) trước khi thực thi."
+  },
+  {
+    "id": 34,
+    "question": "Trong modifier, ký hiệu _; biểu thị điều gì?",
+    "options": {
+      "A": "Lệnh xóa contract",
+      "B": "Vị trí thực thi thân hàm được áp dụng modifier",
+      "C": "Lệnh khai báo event",
+      "D": "Lệnh tạo biến state mới"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Trong modifier, _; đánh dấu vị trí mà phần thân của hàm gắn modifier sẽ được chèn vào để thực thi."
+  },
+  {
+    "id": 35,
+    "question": "Modifier nonReentrant có mục đích chính là gì?",
+    "options": {
+      "A": "Tự xác định giá thị trường token",
+      "B": "Thay thế chữ ký số của giao dịch",
+      "C": "Ngăn lời gọi lồng nhau vào các hàm được bảo vệ trong lúc đang thực thi",
+      "D": "Tăng số dư tài khoản sau mỗi lần gọi"
+    },
+    "answer": "C",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "nonReentrant sử dụng khóa trạng thái (mutex) nhằm ngăn chặn tấn công reentrancy — không cho phép gọi lồng lại hàm khi lần gọi trước chưa hoàn tất."
+  },
+  {
+    "id": 36,
+    "question": "Một hàm có hai modifier kiểm tra điều kiện trước ký hiệu _;. Modifier thứ nhất thành công nhưng modifier thứ hai gọi revert. Điều gì xảy ra?",
+    "options": {
+      "A": "Hàm tự chuyển thành pure rồi thực thi",
+      "B": "Modifier thứ hai chỉ ghi cảnh báo và bỏ qua lỗi",
+      "C": "Thân hàm không được thực thi và lời gọi bị hoàn tác",
+      "D": "Thân hàm chạy vì modifier đầu tiên đã thành công"
+    },
+    "answer": "C",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Nếu bất kỳ modifier nào gọi revert trước khi chạm tới _;, toàn bộ giao dịch bị hủy bỏ, thân hàm không chạy và mọi thay đổi trước đó đều bị hoàn tác."
+  },
+  {
+    "id": 37,
+    "question": "Từ khóa nào được dùng để phát một event đã khai báo?",
+    "options": {
+      "A": "pragma",
+      "B": "mapping",
+      "C": "returns",
+      "D": "emit"
+    },
+    "answer": "D",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Từ khóa emit được dùng trong Solidity để phát một event đã khai báo ra transaction log."
+  },
+  {
+    "id": 38,
+    "question": "Từ khóa indexed trong khai báo tham số event có tác dụng gì?",
+    "options": {
+      "A": "Tự cập nhật storage khi đọc log",
+      "B": "Thay thế chữ ký số giao dịch",
+      "C": "Thay đổi phạm vi truy cập của hàm",
+      "D": "Hỗ trợ lọc và tìm log theo tham số được đánh chỉ mục"
+    },
+    "answer": "D",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Tham số event gắn indexed được đưa vào phần topics của log, giúp các ứng dụng off-chain (như ethers.js/The Graph) lọc và truy vấn nhanh."
+  },
+  {
+    "id": 39,
+    "question": "Event trong Solidity chủ yếu được dùng để làm gì?",
+    "options": {
+      "A": "Thay thế dữ liệu giao dịch đã ký",
+      "B": "Ghi nhận sự kiện vào log để ứng dụng bên ngoài theo dõi",
+      "C": "Tự động cấp quyền cho caller",
+      "D": "Lưu state theo khóa để contract truy xuất như mapping"
+    },
+    "answer": "B",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Event ghi nhận thông báo vào transaction logs với chi phí gas thấp hơn storage để frontend, indexer và hệ thống ngoài theo dõi sự kiện on-chain."
+  },
+  {
+    "id": 40,
+    "question": "Thao tác nào thường tốn gas đáng kể hơn tính toán đơn giản?",
+    "options": {
+      "A": "Đọc một biến cục bộ",
+      "B": "Tính một phép cộng đơn giản",
+      "C": "Ghi dữ liệu vào storage",
+      "D": "Sử dụng tham số đã có trong calldata"
+    },
+    "answer": "C",
+    "topic": "Smart Contract & Solidity",
+    "explanation": "Ghi dữ liệu vào storage (SSTORE) tốn gas rất cao so với tính toán số học, đọc biến local hay đọc calldata vì làm thay đổi trạng thái lưu trữ toàn mạng."
+  },
+  {
+    "id": 41,
+    "question": "Một đặc trưng của Public Blockchain là gì?",
+    "options": {
+      "A": "Mọi giao dịch đều cần giám đốc phê duyệt",
+      "B": "Người dùng có thể tham gia mạng công khai theo quy tắc giao thức",
+      "C": "Một doanh nghiệp duy nhất quyết định mọi quyền truy cập",
+      "D": "Chỉ nhân viên được CA nội bộ cấp quyền mới tham gia"
+    },
+    "answer": "B",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Public Blockchain là mạng mở (permissionless): bất kỳ ai cũng có thể tham gia đọc, gửi giao dịch hoặc chạy node theo quy tắc đồng thuận công khai."
+  },
+  {
+    "id": 42,
+    "question": "Trong Private Blockchain, Node Admission nhằm mục đích gì?",
+    "options": {
+      "A": "Kiểm soát node nào được phép gia nhập mạng",
+      "B": "Tăng số token bằng mint tự động",
+      "C": "Thay thế toàn bộ hệ thống quản lý khóa",
+      "D": "Tạo bằng chứng ZK cho mọi giao dịch"
+    },
+    "answer": "A",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Node Admission kiểm soát và xác thực danh tính/quyền của node nào được phép kết nối và tham gia mạng Private Blockchain."
+  },
+  {
+    "id": 43,
+    "question": "Một mạng permissioned cho phép một thành viên truy cập mạng nhưng không cho phép thành viên đó phê duyệt giao dịch. Hai cơ chế nào cần được phân biệt?",
+    "options": {
+      "A": "Gas Limit và Gas Price",
+      "B": "Bytecode và ABI",
+      "C": "Quyền gia nhập mạng và quyền thao tác theo vai trò",
+      "D": "Lock và Mint"
+    },
+    "answer": "C",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Mạng permissioned tách bạch giữa quyền gia nhập mạng (authentication/admission) và quyền thao tác theo vai trò (authorization/RBAC) để giới hạn ai được ký hoặc phê duyệt."
+  },
+  {
+    "id": 44,
+    "question": "Multi-signature yêu cầu điều kiện gì trước khi thực thi giao dịch?",
+    "options": {
+      "A": "Chỉ cần đủ phí gas",
+      "B": "Mọi người dùng phải công khai khóa riêng",
+      "C": "Chỉ cần một chữ ký bất kỳ trong mọi trường hợp",
+      "D": "Đạt ngưỡng chữ ký hợp lệ theo chính sách"
+    },
+    "answer": "D",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Multi-signature (M-of-N) yêu cầu giao dịch phải thu thập đủ ngưỡng chữ ký hợp lệ theo chính sách trước khi được thực thi."
+  },
+  {
+    "id": 45,
+    "question": "RBAC phân quyền dựa trên yếu tố nào?",
+    "options": {
+      "A": "Vai trò được gán cho người dùng",
+      "B": "Giá thị trường của tài sản",
+      "C": "Thời gian tạo block",
+      "D": "Số lượng giao dịch trong mempool"
+    },
+    "answer": "A",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "RBAC (Role-Based Access Control) gán quyền hạn cho các vai trò (role) rồi cấp vai trò đó cho người dùng/địa chỉ thay vì gán quyền rời rạc."
+  },
+  {
+    "id": 46,
+    "question": "Zero-Knowledge Proof giúp xác minh điều gì theo mô hình Hybrid Blockchain?",
+    "options": {
+      "A": "Hash luôn giải mã được thành dữ liệu gốc",
+      "B": "Mọi thông tin bí mật đều phải công khai",
+      "C": "Một mệnh đề có thể được chứng minh mà không cần tiết lộ dữ liệu bí mật liên quan",
+      "D": "Chỉ node trung tâm mới được xác minh"
+    },
+    "answer": "C",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Zero-Knowledge Proof (ZKP) cho phép một bên chứng minh tính đúng đắn của một mệnh đề/giao dịch mà không cần tiết lộ dữ liệu nhạy cảm bên trong."
+  },
+  {
+    "id": 47,
+    "question": "Hybrid Blockchain kết hợp các thành phần công khai và riêng tư nhằm mục đích gì?",
+    "options": {
+      "A": "Loại bỏ mọi kiểm soát truy cập",
+      "B": "Đưa mọi dữ liệu bí mật lên mạng công khai",
+      "C": "Thay thế toàn bộ hash bằng mật khẩu",
+      "D": "Cân bằng nhu cầu bảo mật dữ liệu và khả năng kiểm chứng"
+    },
+    "answer": "D",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Hybrid Blockchain kết hợp thành phần riêng tư (bảo mật dữ liệu nhạy cảm) với thành phần công khai (tăng minh bạch và khả năng kiểm chứng chéo)."
+  },
+  {
+    "id": 48,
+    "question": "Consortium Blockchain có đặc điểm quản trị nào?",
+    "options": {
+      "A": "Một người dùng duy nhất tự quyết định mọi việc",
+      "B": "Nhiều tổ chức cùng quản trị theo quy tắc chung",
+      "C": "Mọi node đều được gia nhập không cần cấp quyền",
+      "D": "Không có cơ chế quản trị"
+    },
+    "answer": "B",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Consortium Blockchain do một nhóm các tổ chức độc lập cùng tham gia vận hành và quản trị theo bộ quy tắc đồng thuận chung."
+  },
+  {
+    "id": 49,
+    "question": "Endorsement Policy trong Consortium Blockchain chủ yếu quy định gì?",
+    "options": {
+      "A": "Thời gian lưu biến memory",
+      "B": "Số byte của private key",
+      "C": "Mức giá token trên sàn spot",
+      "D": "Các bên cần xác nhận giao dịch theo chính sách"
+    },
+    "answer": "D",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Endorsement Policy (như trong Hyperledger Fabric) quy định những tổ chức/peer nào phải chứng thực kết quả mô phỏng giao dịch thì giao dịch mới hợp lệ."
+  },
+  {
+    "id": 50,
+    "question": "Private Data Collection giúp các thành viên consortium làm gì?",
+    "options": {
+      "A": "Loại bỏ nhu cầu xác thực giao dịch",
+      "B": "Công khai toàn bộ dữ liệu cho mọi người",
+      "C": "Chuyển mọi dữ liệu sang public blockchain",
+      "D": "Chỉ chia sẻ dữ liệu chi tiết với nhóm được phép"
+    },
+    "answer": "D",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "Private Data Collection cho phép giữ dữ liệu chi tiết trong nhóm thành viên được cấp phép, chỉ lưu hash cam kết lên sổ cái chung để kiểm chứng."
+  },
+  {
+    "id": 51,
+    "question": "PBFT hướng đến mục tiêu nào?",
+    "options": {
+      "A": "Yêu cầu tất cả node luôn trung thực",
+      "B": "Đạt đồng thuận ngay cả khi một số node có hành vi Byzantine trong giới hạn",
+      "C": "Loại bỏ hoàn toàn trao đổi thông điệp giữa node",
+      "D": "Tăng nguồn cung token khi mạng lỗi"
+    },
+    "answer": "B",
+    "topic": "Mô hình mạng & Phân quyền",
+    "explanation": "PBFT (Practical Byzantine Fault Tolerance) đảm bảo mạng đạt đồng thuận an toàn ngay cả khi tối đa f trên 3f+1 node gặp lỗi hoặc hành xử gian lận (Byzantine)."
+  },
+  {
+    "id": 52,
+    "question": "Điểm khác biệt điển hình của Sidechain so với Layer 2 Rollup là gì?",
+    "options": {
+      "A": "Sidechain có cơ chế đồng thuận riêng; Rollup dựa vào Layer 1 để xác minh hoặc giải quyết tranh chấp",
+      "B": "Sidechain luôn là public; Rollup luôn là private",
+      "C": "Sidechain và Rollup đều không liên quan đến chain khác",
+      "D": "Sidechain không có giao dịch; Rollup chỉ lưu NFT"
+    },
+    "answer": "A",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "Sidechain tự vận hành bộ validator và cơ chế đồng thuận riêng biệt, trong khi Layer 2 Rollup kế thừa bảo mật từ Layer 1 qua cơ chế xác minh hoặc giải quyết tranh chấp trên L1."
+  },
+  {
+    "id": 53,
+    "question": "TPS là chỉ số phản ánh điều gì?",
+    "options": {
+      "A": "Thời gian giữ private key",
+      "B": "Tỷ lệ chữ ký hợp lệ của một ví",
+      "C": "Số giao dịch xử lý trong một giây",
+      "D": "Số token mỗi tài khoản sở hữu"
+    },
+    "answer": "C",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "TPS (Transactions Per Second) đo thông lượng xử lý trung bình hoặc tối đa số giao dịch trên mỗi giây của mạng blockchain."
+  },
+  {
+    "id": 54,
+    "question": "Mục đích chính của Layer 2 là gì?",
+    "options": {
+      "A": "Xóa mọi quy tắc đồng thuận của Layer 1",
+      "B": "Thay private key bằng mật khẩu công khai",
+      "C": "Mở rộng khả năng xử lý, giảm chi phí trong khi tận dụng Layer 1",
+      "D": "Chỉ phục vụ việc tạo địa chỉ ví"
+    },
+    "answer": "C",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "Layer 2 chuyển phần lớn xử lý giao dịch ra ngoài chuỗi chính để tăng tốc độ và giảm phí gas, trong khi vẫn neo dữ liệu/bảo mật về Layer 1."
+  },
+  {
+    "id": 55,
+    "question": "Scaling trong blockchain hướng đến mục tiêu nào?",
+    "options": {
+      "A": "Tăng kích thước private key",
+      "B": "Tăng khả năng đáp ứng khi nhu cầu giao dịch tăng",
+      "C": "Chuyển tất cả ứng dụng thành ví lưu ký",
+      "D": "Loại bỏ mọi bước xác thực"
+    },
+    "answer": "B",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "Scaling hướng tới nâng cao năng lực xử lý (thông lượng, độ trễ, chi phí) để hệ thống đáp ứng tốt khi lưu lượng giao dịch tăng cao."
+  },
+  {
+    "id": 56,
+    "question": "Rollup giảm lượng công việc phải xử lý trực tiếp trên Layer 1 bằng cách nào?",
+    "options": {
+      "A": "Tạo một Layer 1 mới cho mỗi giao dịch",
+      "B": "Gửi private key của mọi người dùng lên Layer 1",
+      "C": "Không lưu bất kỳ dữ liệu hay cam kết nào trên Layer 1",
+      "D": "Xử lý nhiều giao dịch và gộp chúng thành batch"
+    },
+    "answer": "D",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "Rollup thực thi nhiều giao dịch ở Layer 2 rồi nén dữ liệu và gộp thành từng batch gửi lên Layer 1 thay vì xử lý từng giao dịch đơn lẻ trên L1."
+  },
+  {
+    "id": 57,
+    "question": "Một giải pháp gửi batch lên Layer 1 kèm bằng chứng xác minh tính hợp lệ của kết quả, thay vì dựa vào thời gian khiếu nại. Giải pháp phù hợp với cơ chế nào?",
+    "options": {
+      "A": "ZK Rollup",
+      "B": "Private Blockchain đơn lẻ",
+      "C": "Optimistic Rollup",
+      "D": "Mempool truyền thống"
+    },
+    "answer": "A",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "ZK Rollup gửi kèm bằng chứng toán học (validity proof) để Layer 1 xác minh ngay tính hợp lệ của batch mà không cần chờ thời gian khiếu nại."
+  },
+  {
+    "id": 58,
+    "question": "Optimistic Rollup sử dụng cơ chế nào để xử lý khả năng kết quả không hợp lệ?",
+    "options": {
+      "A": "Chỉ dùng chữ ký của người nhận",
+      "B": "Tự động mint thêm token để bù sai lệch",
+      "C": "Bỏ qua mọi tranh chấp sau khi gửi batch",
+      "D": "Khoảng thời gian challenge và fraud proof"
+    },
+    "answer": "D",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "Optimistic Rollup mặc định tin cậy batch gửi lên là hợp lệ và mở cửa sổ thời gian thử thách (challenge period) để bất kỳ ai gửi fraud proof nếu phát hiện sai phạm."
+  },
+  {
+    "id": 59,
+    "question": "ZK Rollup dùng loại bằng chứng nào để Layer 1 kiểm tra tính đúng đắn của kết quả?",
+    "options": {
+      "A": "Private key của sequencer",
+      "B": "Validity proof",
+      "C": "Biên lai giấy",
+      "D": "Mật khẩu tài khoản người dùng"
+    },
+    "answer": "B",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "ZK Rollup sử dụng Validity proof (như SNARK/STARK) để Layer 1 kiểm tra chắc chắn tính đúng đắn của chuyển đổi trạng thái."
+  },
+  {
+    "id": 60,
+    "question": "Blockchain Trilemma đề cập đến sự đánh đổi giữa ba mục tiêu nào?",
+    "options": {
+      "A": "Wallet, Oracle, Frontend",
+      "B": "Storage, Memory, Calldata",
+      "C": "Mint, Burn, Transfer",
+      "D": "Scalability, Security, Decentralization"
+    },
+    "answer": "D",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "Blockchain Trilemma mô tả ba yếu tố cốt lõi: Scalability (Khả năng mở rộng), Security (Bảo mật) và Decentralization (Phi tập trung)."
+  },
+  {
+    "id": 61,
+    "question": "Blockchain Trilemma nên được hiểu như thế nào?",
+    "options": {
+      "A": "Ba mục tiêu có sự đánh đổi trong thiết kế",
+      "B": "Mọi blockchain bắt buộc chỉ đạt đúng hai mục tiêu",
+      "C": "Tất cả blockchain đạt tối đa cả ba mục tiêu không có đánh đổi",
+      "D": "Chỉ có phí gas và kích thước block là quan trọng"
+    },
+    "answer": "A",
+    "topic": "Mở rộng (Scaling) & Layer 2",
+    "explanation": "Blockchain Trilemma phản ánh sự đánh đổi thiết kế (trade-off): việc tối ưu mạnh một hoặc hai khía cạnh thường tạo áp lực khiến khía cạnh còn lại bị suy giảm nếu không có cải tiến kiến trúc."
+  },
+  {
+    "id": 62,
+    "question": "Đặc điểm chính của fungible token là gì?",
+    "options": {
+      "A": "Mỗi đơn vị luôn có danh tính duy nhất không thể thay thế",
+      "B": "Không thể chuyển giữa các tài khoản",
+      "C": "Các đơn vị cùng loại có thể thay thế cho nhau theo giá trị đơn vị",
+      "D": "Chỉ có thể tồn tại ngoài blockchain"
+    },
+    "answer": "C",
+    "topic": "Tokenization, NFT & DAO",
+    "explanation": "Fungible token (như ERC-20) có các đơn vị đồng nhất về giá trị và chức năng, có thể thay thế ngang nhau như tiền tệ."
+  },
+  {
+    "id": 63,
+    "question": "Tokenization có mục tiêu chính nào?",
+    "options": {
+      "A": "Chuyển mọi dữ liệu ra khỏi blockchain",
+      "B": "Tự động loại bỏ nghĩa vụ pháp lý",
+      "C": "Thay thế mọi tài sản bằng private key",
+      "D": "Biểu diễn tài sản hoặc quyền liên quan dưới dạng token trên blockchain"
+    },
+    "answer": "D",
+    "topic": "Tokenization, NFT & DAO",
+    "explanation": "Tokenization là quá trình số hóa và biểu diễn tài sản thực, tài sản số hoặc quyền sở hữu/quyền lợi dưới dạng token trên blockchain."
+  },
+  {
+    "id": 64,
+    "question": "Một hệ thống token hóa ghi nhận token chính xác trên blockchain nhưng không có cơ chế kiểm chứng tài sản gốc ngoài chuỗi. Rủi ro còn lại là gì?",
+    "options": {
+      "A": "Mempool không thể tiếp nhận giao dịch",
+      "B": "EVM không thể thực thi bytecode",
+      "C": "Token có thể không phản ánh tài sản hoặc quyền thực tế ngoài chuỗi",
+      "D": "Mọi chữ ký số tự động mất hiệu lực"
+    },
+    "answer": "C",
+    "topic": "Tokenization, NFT & DAO",
+    "explanation": "Nếu thiếu liên kết pháp lý, kiểm toán hoặc bằng chứng dự trữ (Proof of Reserve) ngoài chuỗi, bản ghi token on-chain không đảm bảo tài sản thực tồn tại hay thuộc quyền hợp pháp."
+  },
+  {
+    "id": 65,
+    "question": "Đặc điểm phân biệt NFT với fungible token là gì?",
+    "options": {
+      "A": "NFT bắt buộc phải là ảnh kỹ thuật số",
+      "B": "NFT không thể được chuyển giao",
+      "C": "Mỗi NFT có định danh riêng và không mặc nhiên thay thế tương đương",
+      "D": "Mỗi NFT luôn có giá bằng một đơn vị tiền tệ"
+    },
+    "answer": "C",
+    "topic": "Tokenization, NFT & DAO",
+    "explanation": "Mỗi NFT (như ERC-721) gắn với một tokenId duy nhất, đại diện cho đối tượng độc bản nên không thể thay thế tương đương như fungible token."
+  },
+  {
+    "id": 66,
+    "question": "Trong DAO dùng token-based voting, GOV thường đại diện cho điều gì?",
+    "options": {
+      "A": "Quyền biểu quyết theo cơ chế quản trị",
+      "B": "Private Key của người tạo DAO",
+      "C": "Gas fee cố định cho mọi giao dịch",
+      "D": "Mã hash của block mới nhất"
+    },
+    "answer": "A",
+    "topic": "Tokenization, NFT & DAO",
+    "explanation": "Trong mô hình DAO bỏ phiếu bằng token, GOV (Governance Token) đại diện cho quyền biểu quyết đề xuất và tham gia quản trị giao thức."
+  },
+  {
+    "id": 67,
+    "question": "Vì sao một DAO có thể chưa phi tập trung hoàn toàn?",
+    "options": {
+      "A": "Mọi DAO đều không có thành viên",
+      "B": "Mọi phiếu biểu quyết đều phải có cùng trọng số",
+      "C": "Token biểu quyết có thể tập trung ở ít người hoặc vẫn có quyền admin/multisig",
+      "D": "DAO không thể dùng smart contract"
+    },
+    "answer": "C",
+    "topic": "Tokenization, NFT & DAO",
+    "explanation": "Nhiều DAO trên thực tế vẫn bị chi phối bởi nhóm nắm giữ lượng lớn governance token (cá voi) hoặc giữ quyền admin/multisig khẩn cấp."
+  },
+  {
+    "id": 68,
+    "question": "Phishing trong hệ sinh thái blockchain chủ yếu khai thác yếu tố nào?",
+    "options": {
+      "A": "Cách tính hash của block header",
+      "B": "Tính xác định của EVM",
+      "C": "Sự tin tưởng của người dùng để lấy thông tin hoặc dụ ký giao dịch",
+      "D": "Cơ chế lưu trữ calldata"
+    },
+    "answer": "C",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Phishing lợi dụng sự tin tưởng hoặc sơ suất của người dùng qua trang web/link giả mạo để đánh cắp seed phrase hoặc dụ ký giao dịch/approve độc hại."
+  },
+  {
+    "id": 69,
+    "question": "Khi private key bị đánh cắp, vì sao tài sản có thể bị chuyển đi?",
+    "options": {
+      "A": "Kẻ giữ khóa có thể tạo chữ ký hợp lệ cho giao dịch",
+      "B": "Mạng ngừng kiểm tra chữ ký",
+      "C": "Địa chỉ ví tự động đổi thành địa chỉ validator",
+      "D": "Mọi block cũ tự động bị xóa"
+    },
+    "answer": "A",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Trên blockchain công khai, chữ ký số hợp lệ tạo từ private key là bằng chứng quyền sở hữu duy nhất; kẻ chiếm được khóa có thể tự ký lệnh rút toàn bộ tài sản."
+  },
+  {
+    "id": 70,
+    "question": "Rủi ro khi Frontend hoặc DNS của DApp bị chiếm quyền là gì?",
+    "options": {
+      "A": "Mọi giao dịch cũ bị đảo ngược",
+      "B": "Người dùng có thể bị dẫn dụ ký giao dịch hoặc cấp quyền độc hại",
+      "C": "EVM tự động thay đổi quy tắc thực thi",
+      "D": "Mọi private key trên blockchain tự bị xóa"
+    },
+    "answer": "B",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Nếu frontend hoặc DNS của DApp bị chiếm quyền, giao diện giả có thể thay đổi địa chỉ nhận/hợp đồng đích để lừa người dùng ký giao dịch hoặc cấp quyền chi tiêu độc hại."
+  },
+  {
+    "id": 71,
+    "question": "Oracle đảm nhiệm vai trò gì trong hệ sinh thái Smart Contract?",
+    "options": {
+      "A": "Trực tiếp thay thế cơ chế đồng thuận",
+      "B": "Cung cấp dữ liệu từ bên ngoài blockchain cho contract",
+      "C": "Lưu private key của tất cả người dùng",
+      "D": "Biên dịch Solidity thành bytecode"
+    },
+    "answer": "B",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Smart Contract không thể tự truy cập dữ liệu ngoài chuỗi; Oracle đóng vai trò cầu nối cung cấp dữ liệu thế giới thực (giá tài sản, kết quả sự kiện...) cho contract."
+  },
+  {
+    "id": 72,
+    "question": "Rủi ro chính khi cơ chế xác thực của Bridge bị lỗi là gì?",
+    "options": {
+      "A": "Tài sản có thể được phát hành hoặc giải phóng trái phép",
+      "B": "Mọi địa chỉ ví mất khả năng tạo chữ ký",
+      "C": "Mọi node bắt buộc phải lưu private key người dùng",
+      "D": "Solidity không còn biên dịch được"
+    },
+    "answer": "A",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Lỗi xác thực trên Bridge (chữ ký validator hoặc xác minh bằng chứng cross-chain) có thể bị lợi dụng để mint token giả hoặc mở khóa tài sản dự trữ trái phép."
+  },
+  {
+    "id": 73,
+    "question": "Blockchain Bridge có mục tiêu chính nào?",
+    "options": {
+      "A": "Mã hóa seed phrase của người dùng",
+      "B": "Thay thế mọi validator bằng một ví",
+      "C": "Hỗ trợ chuyển tài sản hoặc thông tin giữa các blockchain",
+      "D": "Chỉ xử lý giao dịch trong một contract"
+    },
+    "answer": "C",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Blockchain Bridge kết nối các mạng blockchain tách biệt để hỗ trợ chuyển tài sản hoặc truyền thông điệp/trạng thái xuyên chuỗi."
+  },
+  {
+    "id": 74,
+    "question": "Trong blockchain dùng Proof of Work, tấn công 51% liên quan đến yếu tố nào?",
+    "options": {
+      "A": "Sự chi phối sức mạnh đào của mạng",
+      "B": "Số lượng tham số indexed trong event",
+      "C": "Khả năng truy cập biến private trong Solidity",
+      "D": "Số lượng token ERC-721 được phát hành"
+    },
+    "answer": "A",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Tấn công 51% xảy ra khi một thực thể kiểm soát quá bán (>50%) tổng hashrate đào của mạng PoW, cho phép đảo ngược giao dịch gần đây hoặc double-spend."
+  },
+  {
+    "id": 75,
+    "question": "Eclipse Attack tác động trực tiếp lên thành phần nào?",
+    "options": {
+      "A": "Tỷ lệ tài sản bảo chứng của token",
+      "B": "Kết nối và nguồn thông tin P2P của node nạn nhân",
+      "C": "Cú pháp khai báo biến Solidity",
+      "D": "Hệ thống phân quyền trong smart contract"
+    },
+    "answer": "B",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Eclipse Attack cô lập một node nạn nhân bằng cách chiếm toàn bộ các kết nối peer-to-peer xung quanh nó để thao túng thông tin block/giao dịch mà node đó nhìn thấy."
+  },
+  {
+    "id": 76,
+    "question": "Trong BSSC, tiêu chuẩn nào tập trung vào vòng đời khóa mật mã?",
+    "options": {
+      "A": "KMS",
+      "B": "TIS",
+      "C": "BTL",
+      "D": "NOS"
+    },
+    "answer": "A",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Trong bộ tiêu chuẩn BSSC (Blockchain Security Standards Council), KMS (Key Management Standard) quy định bảo mật toàn bộ vòng đời khóa mật mã."
+  },
+  {
+    "id": 77,
+    "question": "Trong BSSC, tiêu chuẩn nào tập trung vào phát triển, kiểm thử và đánh giá an toàn Smart Contract?",
+    "options": {
+      "A": "NOS",
+      "B": "SCS",
+      "C": "KMS",
+      "D": "GSP"
+    },
+    "answer": "B",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "SCS (Smart Contract Security Standard) của BSSC tập trung vào thiết kế, phát triển, kiểm thử, kiểm toán và quản trị an toàn Smart Contract."
+  },
+  {
+    "id": 78,
+    "question": "Trong BSSC, tiêu chuẩn nào tập trung vào vận hành node an toàn?",
+    "options": {
+      "A": "TIS",
+      "B": "KMS",
+      "C": "BTL",
+      "D": "NOS"
+    },
+    "answer": "D",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "NOS (Node Operation Standard) trong BSSC đề ra các yêu cầu vận hành node an toàn, sẵn sàng và kiểm soát truy cập hạ tầng node."
+  },
+  {
+    "id": 79,
+    "question": "Một đơn vị lưu ký tài sản số đã triển khai hệ thống quản lý an toàn thông tin chung, nhưng muốn đánh giá chuyên sâu việc tạo, lưu và hủy khóa blockchain. Tiêu chuẩn BSSC nào phù hợp nhất?",
+    "options": {
+      "A": "NOS",
+      "B": "BTL",
+      "C": "TIS",
+      "D": "KMS"
+    },
+    "answer": "D",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "Khi tổ chức đã có ISMS chung nhưng cần đánh giá chuyên sâu quy trình tạo, lưu trữ, sử dụng và hủy khóa blockchain, chuẩn BSSC phù hợp nhất là KMS (Key Management Standard)."
+  },
+  {
+    "id": 80,
+    "question": "Khung NIST CSF 2.0 gồm nhóm chức năng nào?",
+    "options": {
+      "A": "Lock, Mint, Burn, Release",
+      "B": "Receive, Verify, Broadcast, Finality",
+      "C": "Govern, Identify, Protect, Detect, Respond, Recover",
+      "D": "Write, Compile, Deploy, Interact"
+    },
+    "answer": "C",
+    "topic": "An toàn Blockchain & Tiêu chuẩn",
+    "explanation": "NIST CSF 2.0 mở rộng khung trước đó bằng cách bổ sung chức năng Govern, tạo thành 6 nhóm chức năng cốt lõi: Govern, Identify, Protect, Detect, Respond, Recover."
+  }
+]

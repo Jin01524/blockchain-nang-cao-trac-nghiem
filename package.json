@@ -1,0 +1,14 @@
+{
+  "name": "blockchain-nang-cao-quiz",
+  "version": "1.0.0",
+  "description": "Ứng dụng web ôn luyện trắc nghiệm học phần Blockchain nâng cao (80 câu hỏi, mỗi lượt 50 câu ngẫu nhiên, lưu lịch sử & điểm)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/app.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
