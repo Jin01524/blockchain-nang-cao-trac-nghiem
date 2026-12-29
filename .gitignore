@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 *.log
 .env*
+Tài liệu ôn tập_QLDA-*/
+*.pptx

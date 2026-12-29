@@ -5,8 +5,10 @@ import {
   formatDuration,
   gradeAttempt,
   validateStudentName,
-} from "./quiz-engine.js?v=3";
+} from "./quiz-engine.js?v=5";
 import {
+  DEFAULT_SUBJECT_ID,
+  VALID_SUBJECT_IDS,
   clearActiveSession,
   clearAllHistory,
   computeHistorySummary,
@@ -16,29 +18,87 @@ import {
   getLastStudentName,
   getRecentWrongQuestionIds,
   importHistoryPayload,
+  normalizeSubjectId,
   saveActiveSession,
   saveAttemptToHistory,
   saveLastStudentName,
-} from "./storage.js?v=3";
+} from "./storage.js?v=5";
 
-const MODE_LABELS = {
-  "random-50": "Ngẫu nhiên 50/80 câu",
-  "all-80": "Toàn bộ 80 câu",
-  "wrong-only": "Ôn câu từng làm sai",
+const SUBJECTS = {
+  blockchain: {
+    id: "blockchain",
+    shortName: "Blockchain",
+    title: "Blockchain nâng cao",
+    windowLabel: "Cửa sổ 1 · Blockchain nâng cao",
+    defaultBankSize: 80,
+  },
+  qlda: {
+    id: "qlda",
+    shortName: "Quản lý dự án",
+    title: "Quản lý dự án",
+    windowLabel: "Cửa sổ 2 · Quản lý dự án",
+    defaultBankSize: 100,
+  },
 };
 
+function getSubjectMeta(subjectId) {
+  return SUBJECTS[normalizeSubjectId(subjectId)];
+}
+
+function getOtherSubjectId(subjectId) {
+  return normalizeSubjectId(subjectId) === "blockchain" ? "qlda" : "blockchain";
+}
+
+function getModeLabel(mode, subjectId = DEFAULT_SUBJECT_ID) {
+  const safeSubject = normalizeSubjectId(subjectId);
+  const bankSize = state.banks[safeSubject]?.length || getSubjectMeta(safeSubject).defaultBankSize;
+  if (mode === "random-50") return `Ngẫu nhiên 50/${bankSize} câu`;
+  if (mode === "all" || mode === "all-80" || mode === "all-100") return `Toàn bộ ${bankSize} câu`;
+  if (mode === "wrong-only") return "Ôn câu từng làm sai";
+  return mode;
+}
+
 const state = {
-  bank: [],
+  banks: {
+    blockchain: [],
+    qlda: [],
+  },
+  splitMode: "both", // 'both' | 'blockchain' | 'qlda'
   activeSession: null,
   currentResult: null,
   reviewFilter: "all",
   historyFilter: "",
+  historySubjectFilter: "all", // 'all' | 'blockchain' | 'qlda'
   timerId: null,
-  pendingClearTarget: null, // { type: 'all' } | { type: 'one', id: string, label: string }
+  pendingClearTarget: null, // { type: 'all'|'subject', subjectId?: string } | { type: 'one', id: string, label: string }
+  highlightTimerId: null,
 };
 
-// DOM references
+function buildSubjectEls(subjectId) {
+  return {
+    windowCard: document.getElementById(`window-${subjectId}`),
+    bankCountPill: document.getElementById(`bank-count-${subjectId}`),
+    navBtn: document.getElementById(`nav-win-${subjectId}-btn`),
+    navBadge: document.getElementById(`nav-badge-${subjectId}`),
+    statAttempts: document.getElementById(`stat-${subjectId}-attempts`),
+    statBest: document.getElementById(`stat-${subjectId}-best`),
+    statAvg: document.getElementById(`stat-${subjectId}-avg`),
+    statMastered: document.getElementById(`stat-${subjectId}-mastered`),
+    resumeBanner: document.getElementById(`resume-banner-${subjectId}`),
+    resumeMeta: document.getElementById(`resume-meta-${subjectId}`),
+    resumeBtn: document.getElementById(`resume-btn-${subjectId}`),
+    discardBtn: document.getElementById(`discard-btn-${subjectId}`),
+    form: document.getElementById(`start-form-${subjectId}`),
+    modeWrongRadio: document.getElementById(`mode-${subjectId === "blockchain" ? "bc" : "qlda"}-wrong-only`),
+    modeDefaultRadio: document.getElementById(`mode-${subjectId === "blockchain" ? "bc" : "qlda"}-random-50`),
+    wrongBadge: document.getElementById(`wrong-badge-${subjectId}`),
+    shuffleInput: document.getElementById(`shuffle-${subjectId === "blockchain" ? "bc" : "qlda"}`),
+    instantInput: document.getElementById(`instant-${subjectId === "blockchain" ? "bc" : "qlda"}`),
+  };
+}
+
 const els = {
+  mainContent: document.getElementById("main-content"),
   loadStatus: document.getElementById("load-status"),
   loadStatusText: document.getElementById("load-status-text"),
 
@@ -54,25 +114,22 @@ const els = {
   navHistoryBtn: document.getElementById("nav-history-btn"),
   themeToggleBtn: document.getElementById("theme-toggle-btn"),
 
-  resumeBanner: document.getElementById("resume-banner"),
-  resumeBannerMeta: document.getElementById("resume-banner-meta"),
-  resumeQuizBtn: document.getElementById("resume-quiz-btn"),
-  discardDraftBtn: document.getElementById("discard-draft-btn"),
+  splitWindowsGrid: document.getElementById("split-windows-grid"),
+  splitLayoutBothBtn: document.getElementById("split-layout-both-btn"),
+  splitLayoutBcBtn: document.getElementById("split-layout-bc-btn"),
+  splitLayoutQldaBtn: document.getElementById("split-layout-qlda-btn"),
 
-  startForm: document.getElementById("start-form"),
+  studentProfileForm: document.getElementById("student-profile-form"),
   studentNameInput: document.getElementById("student-name"),
   nameErrorText: document.getElementById("name-error-text"),
-  modeWrongRadio: document.getElementById("mode-wrong-only"),
-  wrongCountBadge: document.getElementById("wrong-count-badge"),
-  optShuffleAnswers: document.getElementById("opt-shuffle-answers"),
-  optInstantFeedback: document.getElementById("opt-instant-feedback"),
 
-  statAttempts: document.getElementById("stat-attempts"),
-  statBest: document.getElementById("stat-best"),
-  statAvg: document.getElementById("stat-avg"),
-  statMastered: document.getElementById("stat-mastered"),
+  subjects: {
+    blockchain: buildSubjectEls("blockchain"),
+    qlda: buildSubjectEls("qlda"),
+  },
 
   historySection: document.getElementById("history-section"),
+  historySubjectBtns: document.querySelectorAll(".history-subject-btn"),
   historySearchForm: document.getElementById("history-search-form"),
   historyFilterInput: document.getElementById("history-filter-input"),
   exportHistoryBtn: document.getElementById("export-history-btn"),
@@ -84,6 +141,8 @@ const els = {
   historyTbody: document.getElementById("history-tbody"),
 
   // Quiz view
+  quizSwitchSubjectBtn: document.getElementById("quiz-switch-subject-btn"),
+  quizSubjectBadge: document.getElementById("quiz-subject-badge"),
   quizStudentBadge: document.getElementById("quiz-student-badge"),
   quizModeBadge: document.getElementById("quiz-mode-badge"),
   quizAnsweredText: document.getElementById("quiz-answered-text"),
@@ -199,12 +258,12 @@ function syncFieldAria(el, announce = false) {
   } else if (flaggedAria.has(el) || el.getAttribute("aria-invalid") !== "true") {
     el.setAttribute("aria-invalid", "false");
     linkError(el, false);
-    flaggedAria.delete(el);
-    announcedSet.delete(el);
-    if (announcedField === el) {
+    if (el === announcedField) {
       clearTimeout(announceTimer);
       els.srAnnouncer.textContent = "";
+      announcedField = null;
     }
+    announcedSet.delete(el);
   }
 }
 
@@ -368,27 +427,135 @@ function initThemeController() {
   });
 }
 
-// --- View Switching ---
+// --- Navigation & Split-Window Helpers ---
+function updateHeaderNavState(viewName) {
+  const currentQuizSubject = viewName === "quiz" ? state.activeSession?.subjectId : null;
+  const currentResultSubject = viewName === "result" ? state.currentResult?.subjectId : null;
+  const activeWin = currentQuizSubject || currentResultSubject;
+
+  const isHomeActive = viewName === "home";
+  if (isHomeActive) {
+    els.navHomeBtn.setAttribute("aria-current", "page");
+  } else {
+    els.navHomeBtn.removeAttribute("aria-current");
+  }
+
+  for (const subjectId of VALID_SUBJECT_IDS) {
+    const subEls = els.subjects[subjectId];
+    if (activeWin === subjectId) {
+      subEls.navBtn.setAttribute("aria-current", "page");
+    } else {
+      subEls.navBtn.removeAttribute("aria-current");
+    }
+
+    const draft = getActiveSession(subjectId);
+    if (draft) {
+      const answeredCount = Object.keys(draft.selections || {}).length;
+      subEls.navBadge.textContent = `${answeredCount}/${draft.questions.length}`;
+      subEls.navBadge.hidden = false;
+    } else {
+      subEls.navBadge.hidden = true;
+    }
+  }
+}
+
+function setSplitMode(mode) {
+  state.splitMode = ["both", "blockchain", "qlda"].includes(mode) ? mode : "both";
+  els.splitWindowsGrid.dataset.splitMode = state.splitMode;
+
+  els.subjects.blockchain.windowCard.hidden = state.splitMode === "qlda";
+  els.subjects.qlda.windowCard.hidden = state.splitMode === "blockchain";
+
+  const buttonMap = [
+    [els.splitLayoutBothBtn, "both"],
+    [els.splitLayoutBcBtn, "blockchain"],
+    [els.splitLayoutQldaBtn, "qlda"],
+  ];
+  for (const [btn, key] of buttonMap) {
+    const isActive = state.splitMode === key;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  }
+}
+
+function highlightWindowCard(subjectId) {
+  const safeSubject = normalizeSubjectId(subjectId);
+  const targetEl = els.subjects[safeSubject]?.windowCard;
+  if (!targetEl) return;
+
+  for (const sid of VALID_SUBJECT_IDS) {
+    els.subjects[sid].windowCard.classList.remove("is-highlighted");
+  }
+  targetEl.classList.add("is-highlighted");
+  targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  clearTimeout(state.highlightTimerId);
+  state.highlightTimerId = setTimeout(() => {
+    targetEl.classList.remove("is-highlighted");
+  }, 1800);
+}
+
+function openSubjectWindow(subjectId) {
+  const targetSubject = normalizeSubjectId(subjectId);
+  if (state.activeSession && !els.viewQuiz.hidden) {
+    saveActiveSession(state.activeSession);
+    if (state.activeSession.subjectId === targetSubject) {
+      return;
+    }
+    stopStopwatch();
+  }
+
+  const draft = getActiveSession(targetSubject);
+  if (draft) {
+    state.activeSession = draft;
+    enterActiveQuizView();
+    showToast(`Đang mở ${getSubjectMeta(targetSubject).windowLabel} (${Object.keys(draft.selections || {}).length}/${draft.questions.length} câu).`);
+    return;
+  }
+
+  switchView("home", els.subjects[targetSubject].windowCard);
+  if (state.splitMode !== "both" && state.splitMode !== targetSubject) {
+    setSplitMode("both");
+  }
+  highlightWindowCard(targetSubject);
+}
+
+function applyActiveSubjectTheme(subjectId) {
+  if (subjectId && VALID_SUBJECT_IDS.includes(subjectId)) {
+    els.mainContent.dataset.activeSubject = subjectId;
+  } else {
+    delete els.mainContent.dataset.activeSubject;
+  }
+}
+
 function switchView(viewName, focusTarget = null) {
   els.viewHome.hidden = viewName !== "home";
   els.viewQuiz.hidden = viewName !== "quiz";
   els.viewResult.hidden = viewName !== "result";
 
   if (viewName === "home") {
-    document.title = "Ôn luyện trắc nghiệm Blockchain nâng cao";
+    applyActiveSubjectTheme(null);
+    document.title = "Ôn luyện trắc nghiệm: Blockchain & Quản lý dự án";
     stopStopwatch();
     renderHomeSummaryAndHistory();
   } else if (viewName === "quiz") {
-    const total = state.activeSession?.questions.length || 50;
-    const currentNum = (state.activeSession?.currentIndex || 0) + 1;
-    document.title = `Câu ${currentNum}/${total} | Trắc nghiệm Blockchain nâng cao`;
+    const session = state.activeSession;
+    const subjectMeta = getSubjectMeta(session?.subjectId);
+    applyActiveSubjectTheme(subjectMeta.id);
+    const total = session?.questions.length || 50;
+    const currentNum = (session?.currentIndex || 0) + 1;
+    document.title = `Câu ${currentNum}/${total} · ${subjectMeta.title}`;
   } else if (viewName === "result") {
     const res = state.currentResult;
+    const subjectMeta = getSubjectMeta(res?.subjectId);
+    applyActiveSubjectTheme(subjectMeta.id);
     document.title = res
-      ? `Kết quả ${res.correctCount}/${res.totalQuestions} (${res.score10}/10) | Blockchain nâng cao`
-      : "Kết quả | Blockchain nâng cao";
+      ? `Kết quả ${res.correctCount}/${res.totalQuestions} (${res.score10}/10) · ${subjectMeta.title}`
+      : `Kết quả · ${subjectMeta.title}`;
     stopStopwatch();
   }
+
+  updateHeaderNavState(viewName);
 
   if (focusTarget) {
     focusTarget.focus();
@@ -396,32 +563,44 @@ function switchView(viewName, focusTarget = null) {
 }
 
 // --- Home & History Rendering ---
-function renderHomeSummaryAndHistory() {
-  const history = getHistory();
-  const summary = computeHistorySummary(history);
+function renderSubjectWindowSummary(subjectId, allHistory) {
+  const safeId = normalizeSubjectId(subjectId);
+  const subEls = els.subjects[safeId];
+  const meta = getSubjectMeta(safeId);
+  const bankTotal = state.banks[safeId]?.length || meta.defaultBankSize;
+  const subHistory = allHistory.filter((item) => item.subjectId === safeId);
+  const summary = computeHistorySummary(subHistory);
 
-  els.statAttempts.textContent = String(summary.totalAttempts);
-  els.statBest.textContent = summary.bestScore10.toFixed(1);
-  els.statAvg.textContent = summary.averageScore10.toFixed(1);
-  els.statMastered.textContent = `${summary.masteredCount}/${state.bank.length || 80}`;
+  subEls.bankCountPill.textContent = `${bankTotal} câu gốc`;
+  subEls.statAttempts.textContent = String(summary.totalAttempts);
+  subEls.statBest.textContent = summary.bestScore10.toFixed(1);
+  subEls.statAvg.textContent = summary.averageScore10.toFixed(1);
+  subEls.statMastered.textContent = `${summary.masteredCount}/${bankTotal}`;
 
-  const wrongIds = getRecentWrongQuestionIds();
-  els.wrongCountBadge.textContent = `${wrongIds.length} câu`;
-  els.modeWrongRadio.disabled = wrongIds.length === 0;
-  if (wrongIds.length === 0 && els.modeWrongRadio.checked) {
-    document.getElementById("mode-random-50").checked = true;
+  const wrongIds = getRecentWrongQuestionIds(safeId);
+  subEls.wrongBadge.textContent = `${wrongIds.length} câu`;
+  subEls.modeWrongRadio.disabled = wrongIds.length === 0;
+  if (wrongIds.length === 0 && subEls.modeWrongRadio.checked) {
+    subEls.modeDefaultRadio.checked = true;
   }
 
-  const draft = getActiveSession();
+  const draft = getActiveSession(safeId);
   if (draft) {
     const answeredCount = Object.keys(draft.selections || {}).length;
-    els.resumeBannerMeta.textContent = `${draft.studentName} · ${MODE_LABELS[draft.mode] || draft.mode} · Đã chọn ${answeredCount}/${draft.questions.length} câu (${formatDuration(draft.elapsedSec || 0)})`;
-    els.resumeBanner.hidden = false;
+    subEls.resumeMeta.textContent = `${draft.studentName} · ${getModeLabel(draft.mode, safeId)} · Đã chọn ${answeredCount}/${draft.questions.length} câu (${formatDuration(draft.elapsedSec || 0)})`;
+    subEls.resumeBanner.hidden = false;
   } else {
-    els.resumeBanner.hidden = true;
+    subEls.resumeBanner.hidden = true;
   }
+}
 
-  renderHistoryTable(history);
+function renderHomeSummaryAndHistory() {
+  const allHistory = getHistory();
+  for (const subjectId of VALID_SUBJECT_IDS) {
+    renderSubjectWindowSummary(subjectId, allHistory);
+  }
+  updateHeaderNavState("home");
+  renderHistoryTable(allHistory);
 }
 
 function getScoreTierClass(score10) {
@@ -431,18 +610,25 @@ function getScoreTierClass(score10) {
 }
 
 function renderHistoryTable(allHistory = getHistory()) {
+  const subjectScoped =
+    state.historySubjectFilter === "all"
+      ? allHistory
+      : allHistory.filter((item) => item.subjectId === state.historySubjectFilter);
+
   const query = state.historyFilter.trim().toLowerCase();
   const filtered = query
-    ? allHistory.filter((item) => item.studentName.toLowerCase().includes(query))
-    : allHistory;
+    ? subjectScoped.filter((item) => item.studentName.toLowerCase().includes(query))
+    : subjectScoped;
 
-  els.clearHistoryBtn.disabled = allHistory.length === 0;
+  els.clearHistoryBtn.disabled = subjectScoped.length === 0;
   els.exportHistoryBtn.disabled = allHistory.length === 0;
 
-  if (allHistory.length === 0) {
+  if (subjectScoped.length === 0) {
     els.historyEmpty.hidden = false;
     els.historyEmpty.querySelector("p").textContent =
-      "Chưa có lượt làm bài nào được lưu. Hãy nhập họ tên ở trên và hoàn thành lượt đầu tiên!";
+      state.historySubjectFilter === "all"
+        ? "Chưa có lượt làm bài nào được lưu. Hãy nhập họ tên ở trên và bắt đầu ở một trong hai cửa sổ!"
+        : `Chưa có lượt làm nào cho môn ${getSubjectMeta(state.historySubjectFilter).title}.`;
     els.historyTableRegion.hidden = true;
     els.historyTbody.replaceChildren();
     return;
@@ -461,6 +647,9 @@ function renderHistoryTable(allHistory = getHistory()) {
 
   const fragment = document.createDocumentFragment();
   for (const attempt of filtered) {
+    const safeSubject = normalizeSubjectId(attempt.subjectId);
+    const subjectMeta = getSubjectMeta(safeSubject);
+
     const tr = document.createElement("tr");
 
     const nameTh = document.createElement("th");
@@ -468,12 +657,19 @@ function renderHistoryTable(allHistory = getHistory()) {
     nameTh.textContent = attempt.studentName;
     tr.appendChild(nameTh);
 
+    const subjTd = document.createElement("td");
+    const subjBadge = document.createElement("span");
+    subjBadge.className = `subject-badge subject-badge--${safeSubject}`;
+    subjBadge.textContent = subjectMeta.shortName;
+    subjTd.appendChild(subjBadge);
+    tr.appendChild(subjTd);
+
     const dateTd = document.createElement("td");
     dateTd.textContent = formatDateTimeVi(attempt.completedAt);
     tr.appendChild(dateTd);
 
     const modeTd = document.createElement("td");
-    modeTd.textContent = MODE_LABELS[attempt.mode] || attempt.mode;
+    modeTd.textContent = getModeLabel(attempt.mode, safeSubject);
     tr.appendChild(modeTd);
 
     const correctTd = document.createElement("td");
@@ -500,7 +696,10 @@ function renderHistoryTable(allHistory = getHistory()) {
     reviewBtn.type = "button";
     reviewBtn.className = "btn btn-secondary btn-sm";
     reviewBtn.textContent = "Xem lại";
-    reviewBtn.setAttribute("aria-label", `Xem lại bài làm của ${attempt.studentName} lúc ${formatDateTimeVi(attempt.completedAt)}`);
+    reviewBtn.setAttribute(
+      "aria-label",
+      `Xem lại bài ${subjectMeta.title} của ${attempt.studentName} lúc ${formatDateTimeVi(attempt.completedAt)}`
+    );
     reviewBtn.addEventListener("click", () => {
       openResultView(attempt);
     });
@@ -509,12 +708,15 @@ function renderHistoryTable(allHistory = getHistory()) {
     deleteBtn.type = "button";
     deleteBtn.className = "btn btn-danger-outline btn-sm";
     deleteBtn.textContent = "Xóa";
-    deleteBtn.setAttribute("aria-label", `Xóa lượt làm của ${attempt.studentName} lúc ${formatDateTimeVi(attempt.completedAt)}`);
+    deleteBtn.setAttribute(
+      "aria-label",
+      `Xóa lượt làm ${subjectMeta.title} của ${attempt.studentName} lúc ${formatDateTimeVi(attempt.completedAt)}`
+    );
     deleteBtn.addEventListener("click", () => {
       requestClearHistory({
         type: "one",
         id: attempt.id,
-        label: `lượt làm của "${attempt.studentName}" (${attempt.correctCount}/${attempt.totalQuestions} câu)`,
+        label: `lượt làm ${subjectMeta.title} của "${attempt.studentName}" (${attempt.correctCount}/${attempt.totalQuestions} câu)`,
       });
     });
 
@@ -529,22 +731,26 @@ function renderHistoryTable(allHistory = getHistory()) {
 }
 
 // --- Quiz Execution ---
-function startNewQuiz({ studentName, mode, shuffleOptions, instantFeedback, explicitIds = null }) {
-  if (state.bank.length === 0) {
-    showToast("Chưa tải xong bộ câu hỏi, vui lòng thử lại.");
+function startNewQuiz({ subjectId = DEFAULT_SUBJECT_ID, studentName, mode, shuffleOptions, instantFeedback, explicitIds = null }) {
+  const safeSubject = normalizeSubjectId(subjectId);
+  const bank = state.banks[safeSubject] || [];
+  const meta = getSubjectMeta(safeSubject);
+
+  if (bank.length === 0) {
+    showToast(`Chưa tải xong bộ câu hỏi ${meta.title}, vui lòng thử lại.`);
     return;
   }
 
   let questions;
   if (Array.isArray(explicitIds) && explicitIds.length > 0) {
-    questions = buildSessionQuestions(state.bank, {
+    questions = buildSessionQuestions(bank, {
       mode: "wrong-only",
       wrongIds: explicitIds,
       shuffleOptions,
     });
   } else {
-    const wrongIds = mode === "wrong-only" ? getRecentWrongQuestionIds() : [];
-    questions = buildSessionQuestions(state.bank, {
+    const wrongIds = mode === "wrong-only" ? getRecentWrongQuestionIds(safeSubject) : [];
+    questions = buildSessionQuestions(bank, {
       mode,
       wrongIds,
       shuffleOptions,
@@ -553,6 +759,7 @@ function startNewQuiz({ studentName, mode, shuffleOptions, instantFeedback, expl
 
   const session = {
     id: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `quiz-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    subjectId: safeSubject,
     studentName,
     mode,
     shuffleOptions,
@@ -568,7 +775,7 @@ function startNewQuiz({ studentName, mode, shuffleOptions, instantFeedback, expl
 
   saveLastStudentName(studentName);
   state.activeSession = session;
-  saveActiveSession(session);
+  saveActiveSession(session, safeSubject);
   enterActiveQuizView();
 }
 
@@ -601,8 +808,18 @@ function enterActiveQuizView() {
   const session = state.activeSession;
   if (!session) return;
 
+  const safeSubject = normalizeSubjectId(session.subjectId);
+  session.subjectId = safeSubject;
+  const meta = getSubjectMeta(safeSubject);
+  const otherMeta = getSubjectMeta(getOtherSubjectId(safeSubject));
+
+  els.quizHeading.textContent = `Đang làm bài · ${meta.title}`;
+  els.quizSubjectBadge.textContent = meta.windowLabel;
+  els.quizSwitchSubjectBtn.textContent = `Chuyển sang ${otherMeta.windowLabel}`;
+  els.quizSwitchSubjectBtn.dataset.targetSubject = otherMeta.id;
+
   setStudentBadge(session.studentName);
-  els.quizModeBadge.textContent = MODE_LABELS[session.mode] || session.mode;
+  els.quizModeBadge.textContent = getModeLabel(session.mode, safeSubject);
   els.quizElapsed.textContent = formatDuration(session.elapsedSec);
 
   const isAllMode = session.layoutMode === "all";
@@ -660,6 +877,7 @@ function renderQuestionGrid() {
 
   const flaggedSet = new Set(session.flaggedIds);
   const frag = document.createDocumentFragment();
+  const meta = getSubjectMeta(session.subjectId);
 
   session.questions.forEach((q, idx) => {
     const btn = document.createElement("button");
@@ -682,7 +900,7 @@ function renderQuestionGrid() {
 
     btn.addEventListener("click", () => {
       if (session.layoutMode === "all") {
-        const cardEl = document.getElementById(`all-q-card-${q.id}`);
+        const cardEl = document.getElementById(`all-q-card-${session.subjectId}-${q.id}`);
         cardEl?.scrollIntoView({ behavior: "smooth", block: "start" });
         session.currentIndex = idx;
         renderQuestionGrid();
@@ -691,7 +909,7 @@ function renderQuestionGrid() {
         saveActiveSession(session);
         renderSingleQuestion();
         renderQuestionGrid();
-        document.title = `Câu ${idx + 1}/${session.questions.length} | Trắc nghiệm Blockchain nâng cao`;
+        document.title = `Câu ${idx + 1}/${session.questions.length} · ${meta.title}`;
       }
     });
 
@@ -701,7 +919,7 @@ function renderQuestionGrid() {
   els.questionGrid.replaceChildren(frag);
 }
 
-function createOptionNode(q, letter, chosen, showInstant, onChoose) {
+function createOptionNode(sessionSubjectId, q, letter, chosen, showInstant, onChoose) {
   const wrapper = document.createElement("div");
   wrapper.className = "option-item";
 
@@ -713,11 +931,11 @@ function createOptionNode(q, letter, chosen, showInstant, onChoose) {
     }
   }
 
-  const inputId = `q-${q.id}-opt-${letter}`;
+  const inputId = `q-${sessionSubjectId}-${q.id}-opt-${letter}`;
   const input = document.createElement("input");
   input.type = "radio";
   input.id = inputId;
-  input.name = `question-${q.id}`;
+  input.name = `question-${sessionSubjectId}-${q.id}`;
   input.value = letter;
   input.checked = chosen === letter;
   input.addEventListener("change", () => onChoose(letter));
@@ -758,6 +976,7 @@ function renderSingleQuestion() {
   const session = state.activeSession;
   if (!session) return;
 
+  const safeSubject = normalizeSubjectId(session.subjectId);
   const q = session.questions[session.currentIndex];
   const total = session.questions.length;
   const chosen = session.selections[q.id] || null;
@@ -772,7 +991,7 @@ function renderSingleQuestion() {
   const frag = document.createDocumentFragment();
   OPTION_LETTERS.forEach((letter) => {
     frag.appendChild(
-      createOptionNode(q, letter, chosen, session.instantFeedback, (selectedLetter) => {
+      createOptionNode(safeSubject, q, letter, chosen, session.instantFeedback, (selectedLetter) => {
         session.selections[q.id] = selectedLetter;
         saveActiveSession(session);
         updateQuizProgress();
@@ -803,13 +1022,14 @@ function renderAllQuestionsList() {
   const session = state.activeSession;
   if (!session) return;
 
+  const safeSubject = normalizeSubjectId(session.subjectId);
   const frag = document.createDocumentFragment();
   const total = session.questions.length;
 
   session.questions.forEach((q, idx) => {
     const card = document.createElement("article");
     card.className = "card question-card";
-    card.id = `all-q-card-${q.id}`;
+    card.id = `all-q-card-${safeSubject}-${q.id}`;
 
     const metaRow = document.createElement("div");
     metaRow.className = "question-meta-row";
@@ -867,7 +1087,7 @@ function renderAllQuestionsList() {
     const chosen = session.selections[q.id] || null;
     OPTION_LETTERS.forEach((letter) => {
       optList.appendChild(
-        createOptionNode(q, letter, chosen, session.instantFeedback, (selectedLetter) => {
+        createOptionNode(safeSubject, q, letter, chosen, session.instantFeedback, (selectedLetter) => {
           session.selections[q.id] = selectedLetter;
           session.currentIndex = idx;
           saveActiveSession(session);
@@ -920,12 +1140,14 @@ function finalizeQuizSubmission() {
   const session = state.activeSession;
   if (!session) return;
 
+  const safeSubject = normalizeSubjectId(session.subjectId);
   stopStopwatch();
   const graded = gradeAttempt(session.questions, session.selections);
   const completedAt = new Date().toISOString();
 
   const attemptRecord = {
     id: session.id,
+    subjectId: safeSubject,
     studentName: session.studentName,
     mode: session.mode,
     shuffleOptions: Boolean(session.shuffleOptions),
@@ -943,41 +1165,48 @@ function finalizeQuizSubmission() {
   };
 
   saveAttemptToHistory(attemptRecord);
-  clearActiveSession();
+  clearActiveSession(safeSubject);
   state.activeSession = null;
 
   openResultView(attemptRecord);
-  showToast(`Đã lưu kết quả: ${attemptRecord.correctCount}/${attemptRecord.totalQuestions} câu (${attemptRecord.score10.toFixed(1)}/10).`);
+  showToast(
+    `Đã lưu kết quả ${getSubjectMeta(safeSubject).title}: ${attemptRecord.correctCount}/${attemptRecord.totalQuestions} câu (${attemptRecord.score10.toFixed(1)}/10).`
+  );
 }
 
 // --- Result & Review Rendering ---
 function openResultView(attempt) {
-  state.currentResult = attempt;
+  const safeSubject = normalizeSubjectId(attempt.subjectId);
+  const normalizedAttempt = { ...attempt, subjectId: safeSubject };
+  const meta = getSubjectMeta(safeSubject);
+
+  state.currentResult = normalizedAttempt;
   state.reviewFilter = "all";
 
-  els.resultModeLabel.textContent = MODE_LABELS[attempt.mode] || attempt.mode;
-  els.resultStudentMeta.textContent = `Người làm: ${attempt.studentName} · Nộp lúc ${formatDateTimeVi(attempt.completedAt)}`;
-  els.resultScore10.textContent = `${Number(attempt.score10).toFixed(1)} / 10`;
-  els.resultScoreFraction.textContent = `${attempt.correctCount} / ${attempt.totalQuestions} câu đúng (${attempt.percent}%)`;
+  els.resultModeLabel.textContent = `${meta.title} · ${getModeLabel(normalizedAttempt.mode, safeSubject)}`;
+  els.resultStudentMeta.textContent = `Người làm: ${normalizedAttempt.studentName} · Nộp lúc ${formatDateTimeVi(normalizedAttempt.completedAt)}`;
+  els.resultScore10.textContent = `${Number(normalizedAttempt.score10).toFixed(1)} / 10`;
+  els.resultScoreFraction.textContent = `${normalizedAttempt.correctCount} / ${normalizedAttempt.totalQuestions} câu đúng (${normalizedAttempt.percent}%)`;
 
   els.resultScoreBox.classList.remove("good", "mid", "low");
-  els.resultScoreBox.classList.add(getScoreTierClass(attempt.score10));
+  els.resultScoreBox.classList.add(getScoreTierClass(normalizedAttempt.score10));
 
-  els.resCorrectCount.textContent = String(attempt.correctCount);
-  els.resWrongCount.textContent = String(attempt.wrongCount);
-  els.resBlankCount.textContent = String(attempt.unansweredCount);
-  els.resDuration.textContent = formatDuration(attempt.durationSec);
+  els.resCorrectCount.textContent = String(normalizedAttempt.correctCount);
+  els.resWrongCount.textContent = String(normalizedAttempt.wrongCount);
+  els.resBlankCount.textContent = String(normalizedAttempt.unansweredCount);
+  els.resDuration.textContent = formatDuration(normalizedAttempt.durationSec);
 
-  const missedCount = attempt.wrongCount + attempt.unansweredCount;
+  const missedCount = normalizedAttempt.wrongCount + normalizedAttempt.unansweredCount;
   els.retryWrongBtn.hidden = missedCount === 0;
   els.retryWrongBtn.textContent = `Ôn lại ${missedCount} câu chưa đúng`;
+  els.retakeRandomBtn.textContent = `Làm đề mới ${meta.shortName} (50 câu ngẫu nhiên)`;
 
-  renderTopicBreakdown(attempt.topicStats || []);
+  renderTopicBreakdown(normalizedAttempt.topicStats || []);
 
-  els.fltAllCount.textContent = String(attempt.totalQuestions);
-  els.fltWrongCount.textContent = String(attempt.wrongCount);
-  els.fltBlankCount.textContent = String(attempt.unansweredCount);
-  els.fltCorrectCount.textContent = String(attempt.correctCount);
+  els.fltAllCount.textContent = String(normalizedAttempt.totalQuestions);
+  els.fltWrongCount.textContent = String(normalizedAttempt.wrongCount);
+  els.fltBlankCount.textContent = String(normalizedAttempt.unansweredCount);
+  els.fltCorrectCount.textContent = String(normalizedAttempt.correctCount);
 
   els.filterButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.filter === "all");
@@ -1127,7 +1356,11 @@ function renderReviewList() {
 function requestClearHistory(target) {
   state.pendingClearTarget = target;
   if (target.type === "all") {
-    els.clearDialogMessage.textContent = "Bạn có chắc muốn xóa toàn bộ lịch sử làm bài và điểm số trên trình duyệt này không? Hành động này không thể hoàn tác.";
+    els.clearDialogMessage.textContent =
+      "Bạn có chắc muốn xóa toàn bộ lịch sử làm bài của cả hai môn trên trình duyệt này không? Hành động này không thể hoàn tác.";
+  } else if (target.type === "subject") {
+    const title = getSubjectMeta(target.subjectId).title;
+    els.clearDialogMessage.textContent = `Bạn có chắc muốn xóa toàn bộ lịch sử môn ${title} khỏi trình duyệt không? Hành động này không thể hoàn tác.`;
   } else {
     els.clearDialogMessage.textContent = `Bạn có chắc muốn xóa ${target.label} khỏi lịch sử không?`;
   }
@@ -1146,17 +1379,18 @@ function initDialogs() {
   els.dialogExitConfirm.addEventListener("close", () => {
     const val = els.dialogExitConfirm.returnValue;
     els.dialogExitConfirm.returnValue = "";
+    const subjectId = state.activeSession?.subjectId || DEFAULT_SUBJECT_ID;
     if (val === "pause") {
       if (state.activeSession) {
-        saveActiveSession(state.activeSession);
+        saveActiveSession(state.activeSession, subjectId);
       }
       switchView("home", els.homeHeading);
-      showToast("Đã lưu bản nháp bài làm.");
+      showToast(`Đã lưu bản nháp ${getSubjectMeta(subjectId).shortName}.`);
     } else if (val === "discard") {
-      clearActiveSession();
+      clearActiveSession(subjectId);
       state.activeSession = null;
       switchView("home", els.homeHeading);
-      showToast("Đã hủy bài làm dở.");
+      showToast(`Đã hủy bài làm dở (${getSubjectMeta(subjectId).shortName}).`);
     }
   });
 
@@ -1169,6 +1403,9 @@ function initDialogs() {
       if (target.type === "all") {
         clearAllHistory();
         showToast("Đã xóa toàn bộ lịch sử làm bài.");
+      } else if (target.type === "subject") {
+        clearAllHistory(target.subjectId);
+        showToast(`Đã xóa lịch sử môn ${getSubjectMeta(target.subjectId).title}.`);
       } else if (target.type === "one") {
         deleteAttemptById(target.id);
         showToast("Đã xóa lượt làm bài khỏi lịch sử.");
@@ -1178,32 +1415,17 @@ function initDialogs() {
   });
 }
 
-// --- Event Wiring ---
-function bindEvents() {
-  els.navHomeBtn.addEventListener("click", () => {
-    if (state.activeSession && !els.viewQuiz.hidden) {
-      els.dialogExitConfirm.showModal();
-    } else {
-      switchView("home", els.homeHeading);
-    }
+// --- Subject Window Binding ---
+function bindSubjectWindowEvents(subjectId) {
+  const subEls = els.subjects[subjectId];
+  const meta = getSubjectMeta(subjectId);
+
+  subEls.navBtn.addEventListener("click", () => {
+    openSubjectWindow(subjectId);
   });
 
-  els.navHistoryBtn.addEventListener("click", () => {
-    const goToHistory = () => {
-      switchView("home");
-      els.historySection.scrollIntoView({ behavior: "smooth", block: "start" });
-      els.historyFilterInput.focus({ preventScroll: true });
-    };
-
-    if (state.activeSession && !els.viewQuiz.hidden) {
-      els.dialogExitConfirm.showModal();
-    } else {
-      goToHistory();
-    }
-  });
-
-  els.resumeQuizBtn.addEventListener("click", () => {
-    const draft = getActiveSession();
+  subEls.resumeBtn.addEventListener("click", () => {
+    const draft = getActiveSession(subjectId);
     if (!draft) {
       renderHomeSummaryAndHistory();
       return;
@@ -1212,33 +1434,93 @@ function bindEvents() {
     enterActiveQuizView();
   });
 
-  els.discardDraftBtn.addEventListener("click", () => {
-    clearActiveSession();
+  subEls.discardBtn.addEventListener("click", () => {
+    clearActiveSession(subjectId);
+    if (state.activeSession?.subjectId === subjectId) {
+      state.activeSession = null;
+    }
     renderHomeSummaryAndHistory();
-    showToast("Đã xóa bài làm dở.");
+    showToast(`Đã xóa bài làm dở (${meta.shortName}).`);
   });
 
-  els.startForm.addEventListener("submit", (e) => {
+  subEls.form.addEventListener("submit", (e) => {
     e.preventDefault();
     const check = validateNameControl();
     if (!check.valid) {
       els.studentNameInput.classList.add("user-invalid-fallback");
       els.studentNameInput.classList.remove("user-valid-fallback");
       syncFieldAria(els.studentNameInput, true);
+      els.studentNameInput.scrollIntoView({ behavior: "smooth", block: "center" });
       els.studentNameInput.focus();
       return;
     }
 
-    const formData = new FormData(els.startForm);
+    const formData = new FormData(subEls.form);
     const mode = String(formData.get("quizMode") || "random-50");
     const shuffleOptions = formData.get("shuffleOptions") === "on";
     const instantFeedback = formData.get("instantFeedback") === "on";
 
     startNewQuiz({
+      subjectId,
       studentName: check.normalized,
       mode,
       shuffleOptions,
       instantFeedback,
+    });
+  });
+}
+
+// --- Event Wiring ---
+function bindEvents() {
+  els.studentProfileForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const check = validateNameControl();
+    if (!check.valid) {
+      els.studentNameInput.classList.add("user-invalid-fallback");
+      syncFieldAria(els.studentNameInput, true);
+    } else {
+      saveLastStudentName(check.normalized);
+      showToast(`Đã lưu tên "${check.normalized}" cho cả hai cửa sổ.`);
+    }
+  });
+
+  els.splitLayoutBothBtn.addEventListener("click", () => setSplitMode("both"));
+  els.splitLayoutBcBtn.addEventListener("click", () => setSplitMode("blockchain"));
+  els.splitLayoutQldaBtn.addEventListener("click", () => setSplitMode("qlda"));
+
+  for (const subjectId of VALID_SUBJECT_IDS) {
+    bindSubjectWindowEvents(subjectId);
+  }
+
+  els.navHomeBtn.addEventListener("click", () => {
+    if (state.activeSession && !els.viewQuiz.hidden) {
+      saveActiveSession(state.activeSession);
+      stopStopwatch();
+    }
+    setSplitMode("both");
+    switchView("home", els.homeHeading);
+  });
+
+  els.navHistoryBtn.addEventListener("click", () => {
+    if (state.activeSession && !els.viewQuiz.hidden) {
+      saveActiveSession(state.activeSession);
+      stopStopwatch();
+    }
+    switchView("home");
+    els.historySection.scrollIntoView({ behavior: "smooth", block: "start" });
+    els.historyFilterInput.focus({ preventScroll: true });
+  });
+
+  els.quizSwitchSubjectBtn.addEventListener("click", () => {
+    const targetSubject = els.quizSwitchSubjectBtn.dataset.targetSubject || getOtherSubjectId(state.activeSession?.subjectId);
+    openSubjectWindow(targetSubject);
+  });
+
+  els.historySubjectBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.historySubjectFilter = btn.dataset.subjectFilter || "all";
+      els.historySubjectBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderHistoryTable();
     });
   });
 
@@ -1255,7 +1537,7 @@ function bindEvents() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `lich-su-blockchain-nang-cao-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `lich-su-trac-nghiem-blockchain-qlda-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1287,7 +1569,11 @@ function bindEvents() {
   });
 
   els.clearHistoryBtn.addEventListener("click", () => {
-    requestClearHistory({ type: "all" });
+    if (state.historySubjectFilter === "all") {
+      requestClearHistory({ type: "all" });
+    } else {
+      requestClearHistory({ type: "subject", subjectId: state.historySubjectFilter });
+    }
   });
 
   // Quiz controls
@@ -1318,7 +1604,7 @@ function bindEvents() {
     saveActiveSession(session);
     renderSingleQuestion();
     renderQuestionGrid();
-    document.title = `Câu ${session.currentIndex + 1}/${session.questions.length} | Trắc nghiệm Blockchain nâng cao`;
+    document.title = `Câu ${session.currentIndex + 1}/${session.questions.length} · ${getSubjectMeta(session.subjectId).title}`;
   });
 
   els.nextQuestionBtn.addEventListener("click", () => {
@@ -1329,7 +1615,7 @@ function bindEvents() {
       saveActiveSession(session);
       renderSingleQuestion();
       renderQuestionGrid();
-      document.title = `Câu ${session.currentIndex + 1}/${session.questions.length} | Trắc nghiệm Blockchain nâng cao`;
+      document.title = `Câu ${session.currentIndex + 1}/${session.questions.length} · ${getSubjectMeta(session.subjectId).title}`;
     } else {
       attemptSubmitQuiz();
     }
@@ -1362,32 +1648,39 @@ function bindEvents() {
 
   // Result controls
   els.retakeRandomBtn.addEventListener("click", () => {
-    const name = state.currentResult?.studentName || getLastStudentName();
+    const res = state.currentResult;
+    const subjectId = normalizeSubjectId(res?.subjectId);
+    const subEls = els.subjects[subjectId];
+    const name = res?.studentName || getLastStudentName();
     const check = validateStudentName(name);
     if (!check.valid) {
       switchView("home", els.studentNameInput);
       return;
     }
     startNewQuiz({
+      subjectId,
       studentName: check.normalized,
       mode: "random-50",
-      shuffleOptions: els.optShuffleAnswers.checked,
-      instantFeedback: els.optInstantFeedback.checked,
+      shuffleOptions: subEls.shuffleInput.checked,
+      instantFeedback: subEls.instantInput.checked,
     });
   });
 
   els.retryWrongBtn.addEventListener("click", () => {
     const res = state.currentResult;
     if (!res) return;
+    const subjectId = normalizeSubjectId(res.subjectId);
+    const subEls = els.subjects[subjectId];
     const missedIds = (res.reviewItems || [])
       .filter((item) => !item.isCorrect)
       .map((item) => item.id);
     if (missedIds.length === 0) return;
 
     startNewQuiz({
+      subjectId,
       studentName: res.studentName,
       mode: "wrong-only",
-      shuffleOptions: els.optShuffleAnswers.checked,
+      shuffleOptions: subEls.shuffleInput.checked,
       instantFeedback: true,
       explicitIds: missedIds,
     });
@@ -1426,19 +1719,27 @@ async function init() {
 
   try {
     els.loadStatus.hidden = false;
-    const resp = await fetch("./data/questions.json", { cache: "no-cache" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error("Dữ liệu câu hỏi rỗng");
+    const [bcResp, qldaResp] = await Promise.all([
+      fetch("./data/questions.json", { cache: "no-cache" }),
+      fetch("./data/qlda-questions.json", { cache: "no-cache" }),
+    ]);
+
+    if (!bcResp.ok) throw new Error(`Blockchain HTTP ${bcResp.status}`);
+    if (!qldaResp.ok) throw new Error(`QLDA HTTP ${qldaResp.status}`);
+
+    const [bcData, qldaData] = await Promise.all([bcResp.json(), qldaResp.json()]);
+    if (!Array.isArray(bcData) || bcData.length === 0 || !Array.isArray(qldaData) || qldaData.length === 0) {
+      throw new Error("Dữ liệu câu hỏi không hợp lệ");
     }
-    state.bank = data;
+
+    state.banks.blockchain = bcData;
+    state.banks.qlda = qldaData;
     els.loadStatus.hidden = true;
     renderHomeSummaryAndHistory();
   } catch (err) {
     console.error("Failed to load questions:", err);
     els.loadStatus.hidden = false;
-    els.loadStatusText.textContent = "Không thể tải bộ 80 câu hỏi. Vui lòng tải lại trang.";
+    els.loadStatusText.textContent = "Không thể tải đầy đủ bộ câu hỏi (Blockchain / Quản lý dự án). Vui lòng tải lại trang.";
   }
 }
 

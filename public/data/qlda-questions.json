@@ -1,0 +1,1302 @@
+[
+  {
+    "id": 1,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Theo PMBOK 6, hai đặc trưng cốt lõi giúp nhận diện một dự án là gì?",
+    "options": {
+      "A": "Có tính tạm thời và tạo ra sản phẩm, dịch vụ hoặc kết quả duy nhất",
+      "B": "Lặp đi lặp lại liên tục và duy trì hoạt động ổn định cho tổ chức",
+      "C": "Thực hiện bởi một phòng ban chuyên trách và không có ngày kết thúc",
+      "D": "Không phát sinh rủi ro và sử dụng ngân sách vận hành cố định hằng năm"
+    },
+    "answer": "A",
+    "explanation": "Theo PMBOK Guide 6th ed. (§1.2.1), dự án là một nỗ lực tạm thời (có điểm bắt đầu và kết thúc xác định) nhằm tạo ra sản phẩm, dịch vụ hoặc kết quả duy nhất."
+  },
+  {
+    "id": 2,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Hoạt động nào sau đây thuộc loại hình Dự án (Project) thay vì Vận hành thường xuyên (Operations)?",
+    "options": {
+      "A": "Trực tổng đài chăm sóc khách hàng theo ca hằng ngày",
+      "B": "Sao lưu dữ liệu định kỳ hằng tuần trên máy chủ kế toán",
+      "C": "Xử lý bảng lương hằng tháng cho toàn bộ nhân viên công ty",
+      "D": "Xây dựng và triển khai cổng thanh toán trực tuyến mới cho ngân hàng trong 5 tháng"
+    },
+    "answer": "D",
+    "explanation": "Trực tổng đài, sao lưu định kỳ và tính lương hằng tháng là các công việc lặp lại để duy trì tổ chức (vận hành). Xây dựng cổng thanh toán mới trong 5 tháng có thời hạn xác định và kết quả duy nhất nên là dự án."
+  },
+  {
+    "id": 3,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Trong hệ thống phân cấp quản trị Project – Program – Portfolio, mục tiêu chính của Quản lý Danh mục đầu tư (Portfolio Management) là gì?",
+    "options": {
+      "A": "Hoàn thành từng tác vụ lập trình đúng thời hạn và trong phạm vi đã ký",
+      "B": "Điều phối các dự án liên quan nhau cùng một hệ thống phần mềm để chia sẻ mã nguồn",
+      "C": "Chỉ đạo trực tiếp các buổi họp đứng 15 phút hằng ngày cho từng nhóm phát triển",
+      "D": "Lựa chọn và ưu tiên đúng các dự án/chương trình phù hợp chiến lược tổ chức để tối ưu giá trị đầu tư"
+    },
+    "answer": "D",
+    "explanation": "Project tập trung làm đúng việc theo mục tiêu cụ thể; Program điều phối nhóm dự án liên quan để thu lợi ích cộng hưởng; Portfolio chọn đúng dự án/chương trình để đầu tư phù hợp chiến lược và năng lực nguồn lực."
+  },
+  {
+    "id": 4,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Bốn chức năng cốt lõi của hoạt động quản lý (POLC) được nêu trong Bài 1 gồm những chức năng nào?",
+    "options": {
+      "A": "Khởi tạo, Triển khai, Kiểm thử, Bàn giao",
+      "B": "Đấu thầu, Ký hợp đồng, Nghiệm thu, Thanh lý",
+      "C": "Phân tích, Thiết kế, Lập trình, Bảo trì",
+      "D": "Hoạch định (Planning), Tổ chức (Organizing), Lãnh đạo (Leading), Kiểm soát (Controlling)"
+    },
+    "answer": "D",
+    "explanation": "Quản lý hiện đại gồm bốn chức năng cơ bản viết tắt là POLC: Hoạch định (Planning), Tổ chức (Organizing), Lãnh đạo (Leading) và Kiểm soát (Controlling)."
+  },
+  {
+    "id": 5,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Khái niệm 'Triển khai dần' (Progressive Elaboration) trong quản lý dự án có ý nghĩa gì?",
+    "options": {
+      "A": "Hoãn toàn bộ việc lập kế hoạch cho tới cuối dự án để tránh thay đổi",
+      "B": "Liên tục cải tiến và chi tiết hóa kế hoạch khi có thêm thông tin cụ thể và chính xác hơn theo thời gian",
+      "C": "Tự động bổ sung tính năng mới ngoài phạm vi mỗi tuần theo sở thích của đội phát triển",
+      "D": "Cắt giảm dần phạm vi dự án qua từng giai đoạn để giữ nguyên ngân sách ban đầu"
+    },
+    "answer": "B",
+    "explanation": "Progressive Elaboration là quá trình liên tục hoàn thiện, làm rõ và tăng độ chi tiết của kế hoạch dự án khi thông tin ngày càng đầy đủ và ước lượng chính xác hơn."
+  },
+  {
+    "id": 6,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Theo PMBOK 6, thứ tự liệt kê chuẩn của 5 nhóm quy trình quản lý dự án là gì?",
+    "options": {
+      "A": "Khởi tạo → Giám sát & kiểm soát → Lập kế hoạch → Thực hiện → Kết thúc",
+      "B": "Khởi tạo → Lập kế hoạch → Thực hiện → Giám sát & kiểm soát → Kết thúc",
+      "C": "Khởi tạo → Lập kế hoạch → Tích hợp → Thực hiện → Kết thúc",
+      "D": "Lập kế hoạch → Khởi tạo → Thực hiện → Giám sát & kiểm soát → Thanh lý"
+    },
+    "answer": "B",
+    "explanation": "Năm nhóm quy trình theo PMBOK 6 gồm: Khởi tạo (Initiating) → Lập kế hoạch (Planning) → Thực hiện (Executing) → Giám sát & kiểm soát (Monitoring & Controlling) → Kết thúc (Closing). 'Tích hợp' là lĩnh vực kiến thức, không phải nhóm quy trình."
+  },
+  {
+    "id": 7,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Trong 10 lĩnh vực kiến thức của PMBOK 6, nhóm 4 lĩnh vực kiến thức cốt lõi (Core Knowledge Areas) trực tiếp xác định mục tiêu dự án gồm những lĩnh vực nào?",
+    "options": {
+      "A": "Tích hợp (Integration), Rủi ro (Risk), Các bên liên quan (Stakeholders), Mua sắm (Procurement)",
+      "B": "Nguồn lực (Resources), Giao tiếp (Communications), Rủi ro (Risk), Mua sắm (Procurement)",
+      "C": "Phạm vi (Scope), Tiến độ (Schedule), Chi phí (Cost), Chất lượng (Quality)",
+      "D": "Phạm vi (Scope), Hợp đồng (Contract), Nhân sự (HR), Bảo mật (Security)"
+    },
+    "answer": "C",
+    "explanation": "Trong khung kiến thức theo Schwalbe/PMBOK, 4 lĩnh vực cốt lõi dẫn tới mục tiêu dự án là Phạm vi, Thời gian/Tiến độ, Chi phí và Chất lượng; 5 lĩnh vực hỗ trợ là Nguồn lực, Giao tiếp, Rủi ro, Mua sắm, Các bên liên quan; Tích hợp kết nối cả 9 lĩnh vực trên."
+  },
+  {
+    "id": 8,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Yếu tố nào sau đây KHÔNG nằm trong ba cạnh của 'Tam giác ràng buộc truyền thống' (Triple Constraint) theo giáo trình Schwalbe?",
+    "options": {
+      "A": "Phạm vi (Scope)",
+      "B": "Rủi ro (Risk)",
+      "C": "Chi phí (Cost)",
+      "D": "Thời gian (Time)"
+    },
+    "answer": "B",
+    "explanation": "Tam giác ràng buộc truyền thống gồm ba cạnh: Phạm vi, Thời gian và Chi phí (với Chất lượng thường đặt ở trung tâm). Rủi ro thuộc nhóm ràng buộc cạnh tranh mở rộng, không phải ba cạnh cơ bản của tam giác."
+  },
+  {
+    "id": 9,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Trong dự án, vai trò chính của Nhà tài trợ (Project Sponsor) là gì?",
+    "options": {
+      "A": "Cung cấp nguồn lực tài chính/nhân lực, bảo trợ và ký phê duyệt các mốc quan trọng như Project Charter",
+      "B": "Phân công công việc lập trình hằng ngày và cập nhật tiến độ trên Jira cho từng thành viên",
+      "C": "Thực hiện kiểm thử đơn vị (Unit Test) và viết tài liệu hướng dẫn người dùng cuối",
+      "D": "Đảm nhận công tác hành chính, tổng hợp biên bản họp cho đội phát triển"
+    },
+    "answer": "A",
+    "explanation": "Nhà tài trợ (Sponsor) đại diện cấp điều hành bảo trợ dự án, cấp ngân sách/nguồn lực, ban hành Project Charter và quyết định tiếp tục hay dừng dự án. Quản lý vận hành hằng ngày là trách nhiệm của PM."
+  },
+  {
+    "id": 10,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Trên ma trận phân tích các bên liên quan (Power × Interest Grid), với nhóm bên liên quan có Quyền lực cao và Mức độ quan tâm cao, chiến lược ứng xử phù hợp là gì?",
+    "options": {
+      "A": "Chỉ cần theo dõi tối thiểu (Monitor) qua báo cáo tổng hợp hằng quý",
+      "B": "Giữ cho họ hài lòng thụ động (Keep Satisfied) nhưng hạn chế trao đổi chi tiết",
+      "C": "Quản lý chặt chẽ (Manage Closely), tham vấn thường xuyên và phối hợp sát sao",
+      "D": "Chỉ gửi thông tin một chiều (Keep Informed) khi dự án đã bàn giao xong"
+    },
+    "answer": "C",
+    "explanation": "Trong ma trận Power × Interest: Cao–Cao → Manage Closely (Quản lý chặt); Cao–Thấp → Keep Satisfied (Giữ hài lòng); Thấp–Cao → Keep Informed (Giữ thông tin); Thấp–Thấp → Monitor (Theo dõi tối thiểu)."
+  },
+  {
+    "id": 11,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Theo phiên bản cập nhật của Tam giác năng lực PMI (PMI Talent Triangle), ba trụ cột năng lực của người quản lý dự án bao gồm những gì?",
+    "options": {
+      "A": "Lập trình hệ thống, Kiểm thử tự động và Thiết kế cơ sở dữ liệu",
+      "B": "Quản lý tài chính công, Đàm phán hợp đồng pháp lý và Tiếp thị số",
+      "C": "Cách thức làm việc (Ways of Working), Kỹ năng mềm/lãnh đạo (Power Skills) và Nhạy bén kinh doanh (Business Acumen)",
+      "D": "Phạm vi dự án, Tiến độ dự án và Chi phí dự án"
+    },
+    "answer": "C",
+    "explanation": "PMI Talent Triangle mới gồm: Ways of Working (thay cho Technical PM, bao gồm predictive/adaptive/hybrid), Power Skills (thay cho Leadership: giao tiếp, giải quyết vấn đề) và Business Acumen (hiểu chiến lược & giá trị kinh doanh)."
+  },
+  {
+    "id": 12,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Theo Fred Brooks (No Silver Bullet), bốn đặc trưng cố hữu khiến dự án phần mềm khó ước lượng và kiểm soát hơn các ngành kỹ thuật vật lý là gì?",
+    "options": {
+      "A": "Tính vô hình (Invisibility), Độ phức tạp (Complexity), Tính tuân thủ (Conformity), Tính dễ thay đổi (Changeability)",
+      "B": "Chi phí bản quyền cao, Thiếu ngôn ngữ lập trình, Phần cứng chậm, Mạng không ổn định",
+      "C": "Đóng gói chuẩn hóa, Quy trình tuyến tính, Không cần bảo trì, Ít phụ thuộc con người",
+      "D": "Tính hữu hình, Tính đơn giản, Tính bất biến, Tính độc lập hoàn toàn với nghiệp vụ"
+    },
+    "answer": "A",
+    "explanation": "Brooks nêu 4 bản chất khó khăn của phần mềm: Invisibility (khó đo tiến độ trực quan), Complexity (hệ thống trạng thái lớn), Conformity (phải tuân theo luật/quy trình xung quanh) và Changeability (luôn chịu áp lực thay đổi sau khi phát hành)."
+  },
+  {
+    "id": 13,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Theo báo cáo Standish Group CHAOS được trích dẫn trong Bài 1, ba yếu tố hàng đầu quyết định sự thành công của dự án CNTT là gì?",
+    "options": {
+      "A": "Sự tham gia của người dùng, Sự hậu thuẫn của lãnh đạo điều hành và Tuyên bố yêu cầu rõ ràng",
+      "B": "Mua công cụ đắt tiền, Tăng giờ làm thêm (OT) và Tuyển đội dự án thật đông",
+      "C": "Áp dụng mô hình Thác nước cứng nhắc, Không cho phép đổi yêu cầu và Bỏ qua kiểm thử",
+      "D": "Thuê ngoài toàn bộ mã nguồn, Cắt giảm tài liệu kỹ thuật và Hợp đồng trọn gói giá rẻ"
+    },
+    "answer": "A",
+    "explanation": "Báo cáo CHAOS nhấn mạnh Top 3 yếu tố thành công của dự án CNTT là: (1) Sự tham gia của người dùng (User Involvement), (2) Hậu thuẫn từ lãnh đạo (Executive Support) và (3) Yêu cầu rõ ràng (Clear Statement of Requirements)."
+  },
+  {
+    "id": 14,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Trong 4 mức độ chủ động của người quản lý dự án (Thụ động – Phản ứng – Chủ động – Sáng tạo/Dự phòng), hành vi nào thể hiện mức độ Chủ động (Proactive)?",
+    "options": {
+      "A": "Bỏ qua cảnh báo chậm tiến độ cho đến khi khách hàng gửi khiếu nại chính thức",
+      "B": "Chờ hệ thống gặp sự cố sập mạng rồi mới huy động đội ngũ sửa chữa khẩn cấp",
+      "C": "Nhận diện sớm các rủi ro có khả năng xảy ra, lập sẵn phương án dự phòng và theo dõi dấu hiệu cảnh báo",
+      "D": "Từ chối lập kế hoạch quản lý rủi ro vì cho rằng mọi sự cố đều bất khả kháng"
+    },
+    "answer": "C",
+    "explanation": "Quản lý chủ động là lường trước rủi ro/vấn đề tiềm ẩn trước khi chúng trở thành khủng hoảng, chuẩn bị kế hoạch ứng phó và theo dõi chỉ số cảnh báo sớm, thay vì chỉ phản ứng chữa cháy khi sự việc đã xảy ra."
+  },
+  {
+    "id": 15,
+    "topic": "Tổng quan Quản lý dự án",
+    "question": "Nhóm quy trình nào của PMBOK 6 diễn ra song hành và xuyên suốt từ lúc dự án bắt đầu cho đến khi dự án kết thúc?",
+    "options": {
+      "A": "Khởi tạo (Initiating)",
+      "B": "Kết thúc (Closing)",
+      "C": "Giám sát và kiểm soát (Monitoring and Controlling)",
+      "D": "Mua sắm (Procurement)"
+    },
+    "answer": "C",
+    "explanation": "Monitoring and Controlling theo dõi, đo lường tiến độ/hiệu suất, kiểm soát thay đổi và điều chỉnh sai lệch xuyên suốt tất cả các pha của dự án từ khi khởi tạo tới lúc đóng dự án."
+  },
+  {
+    "id": 16,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Trong phân tích tài chính của Business Case, chỉ số nào phản ánh đúng giá trị thời gian của tiền và là tiêu chuẩn ưu tiên chọn dự án khi chỉ số này lớn hơn 0?",
+    "options": {
+      "A": "Thời gian hoàn vốn (Payback Period)",
+      "B": "Giá trị hiện tại ròng (NPV – Net Present Value)",
+      "C": "Tổng số dòng mã nguồn dự kiến (KLOC)",
+      "D": "Số lượng thành viên trong đội phát triển"
+    },
+    "answer": "B",
+    "explanation": "NPV chiết khấu dòng tiền tương lai về hiện tại dựa trên suất chiết khấu. Dự án có NPV > 0 tạo ra giá trị tài chính ròng dương và thường được ưu tiên khi so sánh với ROI hay Payback đơn giản."
+  },
+  {
+    "id": 17,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Một hội đồng sử dụng Ma trận chấm điểm có trọng số để chọn dự án với 2 tiêu chí: Tiềm năng thị trường (trọng số 40%) và Độ sẵn sàng công nghệ (trọng số 60%). Dự án M đạt 80 điểm cho tiêu chí thứ nhất và 70 điểm cho tiêu chí thứ hai. Tổng điểm có trọng số của dự án M là bao nhiêu?",
+    "options": {
+      "A": "75,0 điểm",
+      "B": "74,0 điểm",
+      "C": "76,0 điểm",
+      "D": "70,0 điểm"
+    },
+    "answer": "B",
+    "explanation": "Tổng điểm có trọng số = (0,40 × 80) + (0,60 × 70) = 32 + 42 = 74,0 điểm."
+  },
+  {
+    "id": 18,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Theo chuẩn SMART thường dùng để viết mục tiêu dự án, 5 chữ cái trong từ viết tắt SMART lần lượt đại diện cho điều gì?",
+    "options": {
+      "A": "Simple, Meaningful, Ambitious, Realistic, Timely",
+      "B": "Specific, Measurable, Achievable, Relevant, Time-bound",
+      "C": "Strategic, Manageable, Agile, Reliable, Testable",
+      "D": "Specific, Minimal, Attractive, Risk-free, Trackable"
+    },
+    "answer": "B",
+    "explanation": "Mục tiêu SMART chuẩn gồm: Specific (Cụ thể), Measurable (Đo lường được), Achievable (Khả thi), Relevant (Liên quan/Thực tế) và Time-bound (Có thời hạn xác định)."
+  },
+  {
+    "id": 19,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Phát biểu nào ĐÚNG về vai trò của Tôn chỉ dự án (Project Charter)?",
+    "options": {
+      "A": "Là hợp đồng thương mại ràng buộc trách nhiệm bồi thường giữa công ty và khách hàng bên ngoài",
+      "B": "Là văn bản nội bộ do nhà tài trợ/lãnh đạo ban hành nhằm công nhận sự tồn tại của dự án và trao quyền cho PM sử dụng nguồn lực",
+      "C": "Là bảng phân công chi tiết công việc hằng ngày (Task) đến từng giờ cho lập trình viên",
+      "D": "Chỉ được soạn thảo sau khi đội phát triển đã hoàn tất việc viết mã và kiểm thử UAT"
+    },
+    "answer": "B",
+    "explanation": "Project Charter được lập trong nhóm quy trình Khởi tạo và do Nhà tài trợ (Sponsor) phê duyệt. Nó chính thức công nhận dự án tồn tại và trao thẩm quyền cho PM huy động nguồn lực tổ chức (không phải hợp đồng thương mại)."
+  },
+  {
+    "id": 20,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Mô hình phát triển phần mềm Xoắn ốc (Spiral Model – Barry Boehm, 1988) phù hợp nhất cho loại dự án nào?",
+    "options": {
+      "A": "Dự án quy mô nhỏ, yêu cầu đã rõ ràng hoàn toàn, thực hiện trong vài tuần",
+      "B": "Dự án có yêu cầu cố định theo hợp đồng trọn gói không cần tạo mẫu thử (prototype)",
+      "C": "Dự án bảo trì giao diện web đơn giản do một sinh viên thực hiện",
+      "D": "Dự án quy mô lớn, phức tạp, kinh phí cao, thời gian dài và nhiều rủi ro cần đánh giá theo từng vòng"
+    },
+    "answer": "D",
+    "explanation": "Mô hình Xoắn ốc kết hợp tiếp cận lặp/prototype với bước phân tích và xử lý rủi ro ở mỗi vòng xoắn, rất phù hợp với dự án lớn, phức tạp, ngân sách lớn và mức độ rủi ro cao."
+  },
+  {
+    "id": 21,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Điểm khác biệt cốt lõi giữa mô hình Lặp (Iterative) và mô hình Tăng trưởng (Incremental) là gì?",
+    "options": {
+      "A": "Mô hình Tăng trưởng bắt buộc phải có hợp đồng giá cố định ngay từ đầu, còn mô hình Lặp thì không",
+      "B": "Mô hình Lặp không bao giờ có bước kiểm thử; mô hình Tăng trưởng chỉ kiểm thử một lần duy nhất ở cuối dự án",
+      "C": "Mô hình Lặp tinh chỉnh toàn bộ sản phẩm từ bản phác thảo thô qua nhiều vòng; mô hình Tăng trưởng chia phạm vi thành các phần bàn giao hoàn chỉnh dần (bản đầu là MVP)",
+      "D": "Không có sự khác biệt nào; hai thuật ngữ này là tên gọi khác của mô hình Thác nước tuyến tính"
+    },
+    "answer": "C",
+    "explanation": "Theo bài giảng (ví dụ vẽ tranh của Jeff Patton): Lặp (Iterative) vẽ phác toàn cảnh rồi làm nét/chi tiết dần qua các vòng; Tăng trưởng (Incremental) dựng trọn vẹn từng mảnh/module chức năng dùng được (phần đầu là MVP) rồi ghép thêm dần."
+  },
+  {
+    "id": 22,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Khái niệm nào sau đây KHÔNG phải là một mô hình vòng đời quản lý/phát triển dự án phần mềm?",
+    "options": {
+      "A": "Mô hình Thác nước (Waterfall Model)",
+      "B": "Mô hình OSI 7 tầng (Open Systems Interconnection)",
+      "C": "Mô hình Chữ V (V-Model)",
+      "D": "Mô hình Xoắn ốc (Spiral Model)"
+    },
+    "answer": "B",
+    "explanation": "Waterfall, V-Model và Spiral (cùng với Iterative, Incremental, Agile/Scrum, Prototyping) là các mô hình vòng đời phát triển dự án phần mềm. Mô hình OSI là mô hình tham chiếu kiến trúc mạng máy tính."
+  },
+  {
+    "id": 23,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Theo khung Cynefin và Ma trận Stacey trong tài liệu môn học, các dự án phát triển phần mềm mới (nhiều ẩn số về yêu cầu lẫn công nghệ) thường thuộc miền nào?",
+    "options": {
+      "A": "Rõ ràng / Đơn giản (Clear / Simple)",
+      "B": "Phức hợp (Complex)",
+      "C": "Phức tạp (Complicated)",
+      "D": "Hỗn loạn hoàn toàn (Chaotic)"
+    },
+    "answer": "B",
+    "explanation": "Trong khung Cynefin (Snowden & Boone) và Ma trận Stacey, phát triển sản phẩm/phần mềm mới nằm ở vùng Phức hợp (Complex) – nơi nhân quả chỉ rõ sau khi thử nghiệm (Probe–Sense–Respond), rất phù hợp với Agile/Scrum."
+  },
+  {
+    "id": 24,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Đặc điểm nào phân biệt cách tiếp cận Thích nghi (Adaptive / Agile) với cách tiếp cận Dự đoán (Predictive / Waterfall) theo PMBOK 7?",
+    "options": {
+      "A": "Cách tiếp cận Thích nghi chốt cứng toàn bộ phạm vi từ đầu năm và thay đổi tự do thời gian/ngân sách",
+      "B": "Cách tiếp cận Dự đoán cấm tuyệt đối mọi hoạt động kiểm soát thay đổi",
+      "C": "Cách tiếp cận Dự đoán không cần tài liệu yêu cầu và chỉ bàn giao sản phẩm vào mỗi hai tuần",
+      "D": "Cách tiếp cận Thích nghi cố định hộp thời gian và chi phí (Time-box), đồng thời tinh chỉnh dần phạm vi theo giá trị thực"
+    },
+    "answer": "D",
+    "explanation": "Cách tiếp cận Dự đoán (Waterfall) chốt phạm vi sớm để ước lượng lịch/chi phí; ngược lại, Thích nghi (Agile) giữ ổn định thời gian–chi phí theo từng vòng ngắn (Time-box) và linh hoạt điều chỉnh/ưu tiên phạm vi."
+  },
+  {
+    "id": 25,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Phạm vi dự án (Project Scope) được định nghĩa chính xác nhất là gì?",
+    "options": {
+      "A": "Tổng mức ngân sách dự phòng và thời gian đệm tối đa mà nhà tài trợ phê duyệt",
+      "B": "Hệ thống chỉ số đo lường mức độ hài lòng của người dùng sau một năm vận hành",
+      "C": "Danh sách toàn bộ các nhà cung cấp thiết bị và hợp đồng mua sắm bên ngoài",
+      "D": "Toàn bộ công việc cần phải thực hiện (và ranh giới không thực hiện) để tạo ra sản phẩm/dịch vụ với các tính năng đã xác định"
+    },
+    "answer": "D",
+    "explanation": "Phạm vi sản phẩm mô tả tính năng/đặc tính của sản phẩm; Phạm vi dự án (Project Scope) mô tả toàn bộ công việc cần làm – và xác định rõ những gì không làm – để bàn giao sản phẩm đó."
+  },
+  {
+    "id": 26,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Trong Đặc tả yêu cầu phần mềm (SRS), yêu cầu 'Hệ thống phải xử lý được 1.000 lượt thanh toán đồng thời với thời gian phản hồi dưới 2 giây' thuộc nhóm yêu cầu nào?",
+    "options": {
+      "A": "Yêu cầu chức năng (Functional Requirement)",
+      "B": "Ràng buộc pháp lý hợp đồng",
+      "C": "Yêu cầu phi chức năng (Non-functional Requirement)",
+      "D": "Phạm vi không bao gồm (Out of Scope)"
+    },
+    "answer": "C",
+    "explanation": "Yêu cầu chức năng mô tả hệ thống LÀM GÌ (nghiệp vụ, tính năng). Các tiêu chí về hiệu năng, tải chịu đựng, độ sẵn sàng, bảo mật và khả năng sử dụng thuộc nhóm Yêu cầu phi chức năng (Non-functional Requirements)."
+  },
+  {
+    "id": 27,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Tình huống nào sau đây được gọi là 'Mạ vàng phạm vi' (Gold Plating)?",
+    "options": {
+      "A": "Khách hàng yêu cầu bổ sung thêm tính năng mới nhưng từ chối tăng ngân sách qua quy trình thay đổi",
+      "B": "Đội phát triển tự ý làm thêm tính năng hoặc hiệu ứng đẹp mắt mà khách hàng không yêu cầu và chưa được phê duyệt",
+      "C": "PM chia nhỏ công việc thành các gói công việc nhỏ hơn trong sơ đồ WBS",
+      "D": "Khách hàng ký biên bản nghiệm thu chính thức phần sản phẩm đã bàn giao trong quy trình Validate Scope"
+    },
+    "answer": "B",
+    "explanation": "Scope Creep là việc phạm vi mở rộng không kiểm soát (thường từ bên ngoài/khách hàng). Gold Plating là hành vi đội dự án tự ý thêm thắt tính năng vượt yêu cầu chưa qua CCB – gây tốn công, tăng rủi ro và không tạo giá trị được đặt hàng."
+  },
+  {
+    "id": 28,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Cấu trúc phân rã công việc WBS (Work Breakdown Structure) là gì?",
+    "options": {
+      "A": "Cấu trúc phân cấp hướng sản phẩm bàn giao chia toàn bộ phạm vi dự án thành các phần nhỏ hơn, dễ quản lý tới mức gói công việc",
+      "B": "Sơ đồ thanh ngang thể hiện ngày bắt đầu và ngày kết thúc của từng công việc theo trục thời gian",
+      "C": "Sổ nhật ký ghi nhận xác suất và mức độ tác động của tất cả rủi ro kỹ thuật",
+      "D": "Bảng phân quyền phê duyệt hợp đồng giữa nhà tài trợ và các nhà thầu phụ"
+    },
+    "answer": "A",
+    "explanation": "WBS (Work Breakdown Structure) phân rã có thứ bậc 100% phạm vi công việc của dự án thành các thành phần bàn giao nhỏ dần đến mức Work Package, làm nền tảng ước lượng chi phí, thời gian và phân công."
+  },
+  {
+    "id": 29,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Quy tắc '100% Rule' và 'Quy tắc 8/80' khi thiết kế WBS có ý nghĩa lần lượt là gì?",
+    "options": {
+      "A": "100% thành viên phải biết lập trình; mỗi gói công việc có ít nhất 8 người làm trong 80 ngày",
+      "B": "Dự án chỉ kiểm thử 100% ở pha cuối; 80% ngân sách dành cho phần cứng và 8% cho dự phòng",
+      "C": "Tổng công việc cấp con phải bằng đúng 100% phạm vi công việc cha; mỗi Work Package ở mức thấp nhất nên có nỗ lực ước tính từ khoảng 8 đến 80 giờ",
+      "D": "Mọi cuộc họp dự án dài tối đa 80 phút và có đủ 100% các bên liên quan tham gia"
+    },
+    "answer": "C",
+    "explanation": "Quy tắc 100% bảo đảm WBS không bỏ sót công việc cần thiết và không thừa công việc ngoài phạm vi. Quy tắc 8/80 hướng dẫn kích thước Work Package hợp lý (từ 8 giờ đến 80 giờ, không quá vụn cũng không quá lớn để khó kiểm soát)."
+  },
+  {
+    "id": 30,
+    "topic": "Khởi tạo, Mô hình & Phạm vi",
+    "question": "Đường cơ sở phạm vi (Scope Baseline) đã được phê duyệt trong dự án truyền thống bao gồm bộ ba tài liệu nào?",
+    "options": {
+      "A": "Tuyên bố phạm vi dự án (Project Scope Statement), WBS và Từ điển WBS (WBS Dictionary)",
+      "B": "Project Charter, Biểu đồ Gantt và Hợp đồng lao động",
+      "C": "Product Backlog, Sprint Backlog và Burndown Chart",
+      "D": "Bảng chấm công nhân sự, Sổ đăng ký rủi ro và Nhật ký bài học kinh nghiệm"
+    },
+    "answer": "A",
+    "explanation": "Theo PMBOK 6 (§5.4.3.1), Scope Baseline là bộ ba tài liệu chuẩn làm mốc đo và kiểm soát phạm vi: Project Scope Statement, Work Breakdown Structure (WBS) và WBS Dictionary."
+  },
+  {
+    "id": 31,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Theo số liệu nghiên cứu tại Bell Labs và IBM được đề cập trong Bài 3 về lý do ước lượng thời gian phần mềm hay bị hụt, hoạt động giao tiếp, họp hành và phối hợp thường chiếm khoảng bao nhiêu phần trăm thời gian làm việc của kỹ sư?",
+    "options": {
+      "A": "Khoảng 5%",
+      "B": "Khoảng 32%",
+      "C": "Khoảng 12%",
+      "D": "Khoảng 75%"
+    },
+    "answer": "B",
+    "explanation": "Nghiên cứu tại Bell Labs/IBM nêu trong bài giảng chỉ ra thời gian trao đổi, họp hành và gián đoạn chiếm khoảng 32% thời gian làm việc – nếu PM giả định 100% giờ hành chính đều dùng để lập trình thuần túy thì lịch trình chắc chắn sẽ vỡ."
+  },
+  {
+    "id": 32,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Công việc X có ước lượng lạc quan O = 2 ngày, khả dĩ M = 5 ngày và bi quan P = 14 ngày. Theo kỹ thuật PERT 3 điểm, thời gian kỳ vọng (E) và độ lệch chuẩn (σ) của công việc X lần lượt là bao nhiêu?",
+    "options": {
+      "A": "E = 6,0 ngày; σ = 2,0 ngày",
+      "B": "E = 5,0 ngày; σ = 1,0 ngày",
+      "C": "E = 7,0 ngày; σ = 3,0 ngày",
+      "D": "E = 6,0 ngày; σ = 4,0 ngày"
+    },
+    "answer": "A",
+    "explanation": "Công thức PERT: E = (O + 4M + P)/6 = (2 + 4×5 + 14)/6 = 36/6 = 6,0 ngày; độ lệch chuẩn σ = (P − O)/6 = (14 − 2)/6 = 2,0 ngày."
+  },
+  {
+    "id": 33,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Giả sử đường găng của một dự án gồm đúng hai công việc độc lập có độ lệch chuẩn PERT lần lượt là σ₁ = 3 ngày và σ₂ = 4 ngày. Độ lệch chuẩn tổng hợp (σ_đường_găng) của chuỗi này là bao nhiêu?",
+    "options": {
+      "A": "7 ngày (bằng σ₁ + σ₂)",
+      "B": "1 ngày (bằng |σ₂ − σ₁|)",
+      "C": "3,5 ngày (bằng trung bình cộng của σ₁ và σ₂)",
+      "D": "5 ngày (bằng √(σ₁² + σ₂²))"
+    },
+    "answer": "D",
+    "explanation": "Trong lý thuyết PERT, phương sai của các công việc độc lập trên chuỗi mới được phép cộng lại, không cộng trực tiếp độ lệch chuẩn: σ_chuỗi = √(σ₁² + σ₂²) = √(3² + 4²) = √25 = 5 ngày."
+  },
+  {
+    "id": 34,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Trong sơ đồ mạng PDM (AON), giả sử hai công việc 'Lắp đặt máy chủ' và 'Cấu hình ứng dụng' có mối quan hệ FS (Finish-to-Start) kèm độ trễ (Lag) 2 ngày để chờ kiểm tra điện áp ổn định. Điều đó có nghĩa là gì?",
+    "options": {
+      "A": "Cấu hình ứng dụng có thể bắt đầu sớm hơn 2 ngày trước khi lắp đặt máy chủ hoàn tất",
+      "B": "Công việc cấu hình ứng dụng sẽ tự động rút ngắn tổng thời lượng đi 2 ngày",
+      "C": "Hai công việc bắt buộc phải kết thúc trong cùng một ngày cuối tuần",
+      "D": "Cấu hình ứng dụng phải chờ 2 ngày sau khi lắp đặt máy chủ hoàn tất mới được bắt đầu"
+    },
+    "answer": "D",
+    "explanation": "Trong PDM: quan hệ FS yêu cầu công việc trước xong mới bắt đầu công việc sau; Lag là khoảng thời gian chờ bắt buộc chèn thêm (ngược với Lead cho phép chạy gối đầu sớm hơn)."
+  },
+  {
+    "id": 35,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Cho dự án phần mềm gồm 4 công việc: A (3 ngày, không phụ thuộc), B (5 ngày, sau A), C (2 ngày, sau A) và D (4 ngày, sau cả B và C). Thời gian hoàn thành tối thiểu của dự án và tổng dự trữ thời gian (Total Float) của công việc C là bao nhiêu?",
+    "options": {
+      "A": "Dự án 12 ngày; Float của C = 3 ngày",
+      "B": "Dự án 9 ngày; Float của C = 0 ngày",
+      "C": "Dự án 14 ngày; Float của C = 2 ngày",
+      "D": "Dự án 12 ngày; Float của C = 5 ngày"
+    },
+    "answer": "A",
+    "explanation": "Hai nhánh trong mạng là A→B→D (3+5+4 = 12 ngày) và A→C→D (3+2+4 = 9 ngày). Đường găng là nhánh dài nhất A→B→D = 12 ngày. Công việc C có ES=3, EF=5, LF=8 (bằng LS của D), LS=6 nên Float = LS − ES = 6 − 3 = 3 ngày."
+  },
+  {
+    "id": 36,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Trong phương pháp đường găng (CPM), phát biểu nào mô tả CHÍNH XÁC nhất bản chất của Đường găng (Critical Path)?",
+    "options": {
+      "A": "Chuỗi công việc dài nhất trong mạng với tổng dự trữ Float = 0, quyết định thời gian ngắn nhất để hoàn thành dự án",
+      "B": "Chuỗi công việc có ít thành viên tham gia nhất tính từ đầu đến cuối dự án",
+      "C": "Chuỗi công việc có tổng thời gian ngắn nhất và chi phí thực hiện thấp nhất trong mạng",
+      "D": "Danh sách các công việc có độ trễ lớn nhất để PM có thể trì hoãn tùy ý"
+    },
+    "answer": "A",
+    "explanation": "Đường găng là đường DÀI nhất đi qua sơ đồ mạng (tổng Float = 0), từ đó quyết định tổng thời gian NGẮN nhất có thể hoàn thành toàn bộ dự án. Bất kỳ chậm trễ nào trên đường găng đều làm trễ ngày kết thúc dự án."
+  },
+  {
+    "id": 37,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Khi rút ngắn tiến độ dự án bằng kỹ thuật Fast-tracking (làm song song các pha hoặc công việc vốn dự kiến làm tuần tự), hệ quả/rủi ro lớn nhất PM cần lưu ý là gì?",
+    "options": {
+      "A": "Luôn tăng gấp đôi ngân sách trả lương làm thêm giờ ngay cả khi không thêm người",
+      "B": "Loại bỏ hoàn toàn mọi công việc khỏi đường găng mà không cần đánh đổi gì",
+      "C": "Tăng mạnh rủi ro làm lại (rework) và phát sinh lỗi tích hợp nếu kết quả của công việc trước thay đổi",
+      "D": "Giảm số lượng kênh giao tiếp giữa các nhóm xuống bằng 0"
+    },
+    "answer": "C",
+    "explanation": "Crashing rút ngắn tiến độ bằng cách bổ sung nguồn lực/chi phí (tăng cost). Fast-tracking thực hiện gối đầu/song song các hoạt động vốn tuần tự – ít tốn tiền trực tiếp hơn nhưng làm tăng mạnh rủi ro làm lại và lỗi."
+  },
+  {
+    "id": 38,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Phân biệt giữa kỹ thuật San phẳng nguồn lực (Resource Leveling) và Làm mịn nguồn lực (Resource Smoothing) trong lập lịch dự án?",
+    "options": {
+      "A": "Resource Leveling điều chỉnh ngày bắt đầu/kết thúc để xử lý quá tải nên có thể làm thay đổi đường găng; Resource Smoothing chỉ dịch chuyển công việc trong giới hạn Float sẵn có nên không đổi ngày kết thúc",
+      "B": "Resource Smoothing có thể làm thay đổi đường găng và kéo dài ngày kết thúc; Resource Leveling thì không bao giờ",
+      "C": "Cả hai kỹ thuật đều bắt buộc cắt giảm một nửa phạm vi dự án để giảm tải cho nhân sự",
+      "D": "Resource Leveling chỉ dùng cho chi phí mua phần cứng, còn Resource Smoothing chỉ dùng cho Scrum"
+    },
+    "answer": "A",
+    "explanation": "Resource Leveling ưu tiên giải quyết quá tải/giới hạn nguồn lực bằng cách dời lịch nên có thể đẩy lùi ngày hoàn thành (thay đổi đường găng). Resource Smoothing chỉ dịch chuyển các công việc không găng trong phạm vi Float của chúng nên không kéo dài đường găng."
+  },
+  {
+    "id": 39,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Định luật Parkinson được trích dẫn trong Bài 3 cảnh báo hiện tượng tâm lý gì khi ước lượng và thực hiện công việc?",
+    "options": {
+      "A": "Càng chia nhỏ công việc thì thời gian hoàn thành càng giảm về 0",
+      "B": "Công việc luôn tự động giãn nở ra để lấp đầy toàn bộ khoảng thời gian được cấp cho nó",
+      "C": "Thêm nhân lực mới vào nhóm luôn giúp rút ngắn tiến độ theo tỷ lệ tuyến tính",
+      "D": "Nhân viên luôn hoàn thành công việc trước hạn nếu không có người quản lý giám sát"
+    },
+    "answer": "B",
+    "explanation": "Định luật Parkinson phát biểu 'Work expands so as to fill the time available for its completion'. Cùng với Hội chứng sinh viên (trì hoãn đến sát hạn), điều này giải thích vì sao khoảng đệm (buffer) lớn ở từng task đơn lẻ thường bị tiêu hao vô ích thay vì giúp dự án xong sớm."
+  },
+  {
+    "id": 40,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Một dự án phần mềm đã chi 500 triệu đồng cho hệ thống máy chủ cũ không thể thu hồi hay tái sử dụng; giờ hội đồng cân nhắc có nên hủy dự án để chuyển sang giải pháp mới tối ưu hơn hay không. Khoản 500 triệu đồng đã chi đó gọi là gì và có nên đưa vào quyết định tương lai không?",
+    "options": {
+      "A": "Chi phí cơ hội (Opportunity Cost) – bắt buộc phải tính gấp đôi khi so sánh phương án",
+      "B": "Chi phí chìm (Sunk Cost) – KHÔNG nên dùng làm lý do cố chấp tiếp tục một dự án không còn hiệu quả",
+      "C": "Dự phòng quản lý (Management Reserve) – dùng để chi trả lương thưởng cuối năm",
+      "D": "Biến phí (Variable Cost) – tự động biến đổi theo số giờ lập trình còn lại"
+    },
+    "answer": "B",
+    "explanation": "Sunk Cost là khoản tiền đã chi trong quá khứ và không thể thu hồi dù chọn phương án nào. Quyết định tiếp tục hay dừng dự án phải dựa vào giá trị và chi phí TƯƠNG LAI, tránh tâm lý 'tiếc của' theo chi phí chìm."
+  },
+  {
+    "id": 41,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Sự khác biệt giữa Quỹ dự phòng rủi ro đã biết (Contingency Reserve) và Quỹ dự phòng quản lý (Management Reserve) là gì?",
+    "options": {
+      "A": "Contingency Reserve không tính vào tổng ngân sách dự án (Project Budget), còn Management Reserve lại nằm trong Cost Baseline",
+      "B": "Management Reserve thuộc quyền chi tự do của lập trình viên; Contingency Reserve chỉ dùng khi dự án đã hoàn thành 100%",
+      "C": "Contingency Reserve nằm trong Đường cơ sở chi phí (Cost Baseline) do PM kiểm soát cho các rủi ro đã nhận diện; Management Reserve nằm ngoài Cost Baseline cho các sự kiện bất ngờ chưa lường trước và cần quản lý cấp cao/Sponsor phê duyệt",
+      "D": "Hai loại quỹ dự phòng này hoàn toàn giống nhau và đều dùng để tính chỉ số BAC trong EVM"
+    },
+    "answer": "C",
+    "explanation": "Theo PMBOK 6: Cost Baseline = Chi phí ước lượng công việc + Contingency Reserve (dành cho known-unknowns, PM được sử dụng). Cost Budget = Cost Baseline + Management Reserve (dành cho unknown-unknowns, cần lãnh đạo phê duyệt và không tính vào BAC ban đầu)."
+  },
+  {
+    "id": 42,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Mức ước lượng chi phí có độ chính xác từ −10% đến +25% (thường lập trong pha lập kế hoạch khi đã có phạm vi sơ bộ để xin duyệt ngân sách) tương ứng với loại ước lượng nào?",
+    "options": {
+      "A": "Ước lượng sơ bộ đại khái (ROM – Rough Order of Magnitude)",
+      "B": "Ước lượng chính xác cuối cùng (Definitive Estimate)",
+      "C": "Ước lượng ngân sách (Budgetary Estimate)",
+      "D": "Ước lượng chi phí vòng đời vận hành 10 năm"
+    },
+    "answer": "C",
+    "explanation": "Theo Schwalbe/PMBOK nêu trong Bài 3: ROM (rất sớm) có sai số −25% đến +75%; Budgetary Estimate (giai đoạn lập kế hoạch ngân sách) có sai số −10% đến +25%; Definitive Estimate (chi tiết gần thực thi) có sai số −5% đến +10%."
+  },
+  {
+    "id": 43,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Khi vẽ Đường cơ sở chi phí (Cost Baseline) tích lũy theo thời gian của một dự án phần mềm từ khởi tạo đến kết thúc, đồ thị thường có hình dạng đặc trưng nào?",
+    "options": {
+      "A": "Đường thẳng nằm ngang song song với trục thời gian",
+      "B": "Đường bậc thang giảm dần theo số lỗi kiểm thử",
+      "C": "Đường parabol dốc xuống về 0 tại thời điểm giữa dự án",
+      "D": "Đường cong hình chữ S (S-Curve): tăng chậm ở đầu và cuối, tăng dốc mạnh ở giai đoạn thực thi"
+    },
+    "answer": "D",
+    "explanation": "Chi phí tích lũy theo thời gian tạo thành đường cong chữ S (S-Curve): giai đoạn khởi tạo và đóng dự án tiêu tốn ít chi phí hơn, còn giai đoạn thực thi ở giữa dồn nhiều nhân lực/chi phí nên đường dốc lên nhanh."
+  },
+  {
+    "id": 44,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Phân biệt đúng giữa 'Rủi ro' (Risk) và 'Vấn đề' (Issue) trong quản lý dự án theo PMBOK?",
+    "options": {
+      "A": "Rủi ro chỉ mang ý nghĩa tiêu cực; Vấn đề luôn mang cơ hội tích cực cho doanh thu",
+      "B": "Rủi ro là sự kiện bất định CÓ THỂ xảy ra trong tương lai (gồm cả đe dọa lẫn cơ hội); Vấn đề là sự cố ĐÃ hoặc ĐANG xảy ra ở hiện tại cần xử lý ngay",
+      "C": "Rủi ro không bao giờ được phép ghi vào tài liệu dự án; Vấn đề chỉ được xử lý sau khi thanh lý hợp đồng",
+      "D": "Không có sự phân biệt nào; mọi mục trong Nhật ký vấn đề (Issue Log) đều là cơ hội chưa xảy ra"
+    },
+    "answer": "B",
+    "explanation": "Risk là sự kiện/điều kiện chưa chắc chắn trong tương lai (tác động tích cực = Cơ hội, tiêu cực = Đe dọa). Khi một rủi ro tiêu cực thực sự xảy ra, nó trở thành một Issue (vấn đề hiện hữu cần giải quyết)."
+  },
+  {
+    "id": 45,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Một dự án nhận diện được một sự cố máy chủ có xác suất xảy ra 30% gây thiệt hại 100 triệu đồng, đồng thời có một cơ hội dùng thư viện sẵn có (xác suất áp dụng được 40%) giúp tiết kiệm 50 triệu đồng. Giá trị tiền tệ kỳ vọng ròng (EMV tổng hợp) của hai sự kiện này là bao nhiêu?",
+    "options": {
+      "A": "+20 triệu đồng",
+      "B": "−10 triệu đồng",
+      "C": "−30 triệu đồng",
+      "D": "−50 triệu đồng"
+    },
+    "answer": "B",
+    "explanation": "EMV = Xác suất × Tác động. Đe dọa: EMV₁ = 0,30 × (−100) = −30 triệu; Cơ hội: EMV₂ = 0,40 × (+50) = +20 triệu. Tổng EMV ròng = −30 + 20 = −10 triệu đồng."
+  },
+  {
+    "id": 46,
+    "topic": "Thời gian, Chi phí & Rủi ro",
+    "question": "Việc công ty ký hợp đồng thuê bên bảo mật chuyên nghiệp chịu trách nhiệm bồi thường nếu xảy ra rò rỉ dữ liệu thanh toán thuộc chiến lược ứng phó đe dọa (Threat Response) nào?",
+    "options": {
+      "A": "Né tránh (Avoid)",
+      "B": "Chấp nhận (Accept)",
+      "C": "Giảm nhẹ (Mitigate)",
+      "D": "Chuyển giao (Transfer)"
+    },
+    "answer": "D",
+    "explanation": "Chuyển giao (Transfer) chuyển phần trách nhiệm/tác động tài chính của rủi ro sang bên thứ ba thông qua bảo hiểm, bảo lãnh hoặc điều khoản hợp đồng thuê ngoài (khác với Avoid là bỏ/thay đổi kế hoạch để loại bỏ hoàn toàn nguyên nhân)."
+  },
+  {
+    "id": 47,
+    "topic": "Công cụ, Đội nhóm & Giao tiếp",
+    "question": "Một đội dự án ban đầu có 6 thành viên. Khi PM bổ sung thêm 2 thành viên mới để nhóm lên thành 8 người, tổng số kênh giao tiếp nội bộ tăng THÊM bao nhiêu kênh theo công thức n(n−1)/2?",
+    "options": {
+      "A": "Tăng thêm 2 kênh",
+      "B": "Tăng thêm 13 kênh",
+      "C": "Tăng thêm 15 kênh",
+      "D": "Tăng thêm 28 kênh"
+    },
+    "answer": "B",
+    "explanation": "Với n = 6, số kênh = 6×5/2 = 15 kênh. Khi tăng lên n = 8, số kênh = 8×7/2 = 28 kênh. Như vậy số kênh tăng thêm là 28 − 15 = 13 kênh."
+  },
+  {
+    "id": 48,
+    "topic": "Công cụ, Đội nhóm & Giao tiếp",
+    "question": "Trong ba phương thức giao tiếp theo PMBOK (Interactive, Push, Pull), việc lưu trữ tài liệu hướng dẫn kỹ thuật trên Wiki nội bộ để các thành viên chủ động tra cứu khi cần thuộc loại phương thức nào?",
+    "options": {
+      "A": "Giao tiếp Tương tác (Interactive Communication)",
+      "B": "Giao tiếp Đẩy (Push Communication)",
+      "C": "Giao tiếp Khẩn cấp trực tiếp",
+      "D": "Giao tiếp Kéo (Pull Communication)"
+    },
+    "answer": "D",
+    "explanation": "Pull Communication phù hợp với kho thông tin lớn hoặc đông người nhận (Wiki, Intranet, hệ thống học trực tuyến) để người đọc tự truy cập theo nhu cầu; Push là gửi chủ động (email, báo cáo); Interactive là trao đổi đa chiều thời gian thực (họp, gọi)."
+  },
+  {
+    "id": 49,
+    "topic": "Công cụ, Đội nhóm & Giao tiếp",
+    "question": "Trong 5 dạng cơ cấu tổ chức từ Chức năng (Functional) đến Theo dự án (Projectized), cơ cấu nào trao cho Quản lý dự án (PM) quyền hạn cao nhất và quyền kiểm soát trực tiếp ngân sách lẫn nhân sự?",
+    "options": {
+      "A": "Tổ chức theo Chức năng (Functional)",
+      "B": "Tổ chức theo Dự án (Projectized)",
+      "C": "Ma trận cân bằng (Balanced Matrix)",
+      "D": "Ma trận yếu (Weak Matrix)"
+    },
+    "answer": "B",
+    "explanation": "Quyền hạn của PM tăng dần theo trục: Functional (gần như bằng 0/điều phối viên) → Weak Matrix → Balanced Matrix → Strong Matrix → Projectized (cao nhất, PM toàn thời gian và quản lý trực tiếp đội dự án & ngân sách)."
+  },
+  {
+    "id": 50,
+    "topic": "Công cụ, Đội nhóm & Giao tiếp",
+    "question": "Theo mô hình phát triển nhóm 5 giai đoạn của Tuckman, trình tự đúng các giai đoạn mà đội dự án thường trải qua là gì?",
+    "options": {
+      "A": "Planning → Executing → Monitoring → Controlling → Closing",
+      "B": "Forming → Norming → Storming → Performing → Adjourning",
+      "C": "Forming → Storming → Norming → Performing → Adjourning",
+      "D": "Storming → Forming → Performing → Norming → Closing"
+    },
+    "answer": "C",
+    "explanation": "Mô hình Tuckman (1965) & Jensen (1977) gồm 5 giai đoạn theo đúng thứ tự: Hình thành (Forming) → Sóng gió/Xung đột (Storming) → Chuẩn hóa (Norming) → Hiệu suất cao (Performing) → Giải thể/Kết thúc (Adjourning)."
+  },
+  {
+    "id": 51,
+    "topic": "Công cụ, Đội nhóm & Giao tiếp",
+    "question": "Theo thuyết Hai yếu tố của Herzberg trong quản lý nhân sự dự án, mức lương cơ bản, môi trường bàn ghế làm việc và chế độ phúc lợi thuộc nhóm yếu tố nào?",
+    "options": {
+      "A": "Yếu tố Duy trì (Hygiene Factors) – nếu thiếu sẽ gây bất mãn, nhưng đủ mức hợp lý thì chỉ triệt tiêu bất mãn chứ chưa tự tạo động lực dài hạn",
+      "B": "Yếu tố Tạo động lực nội tại (Motivators) – càng tăng vô hạn càng giúp nhân viên sáng tạo vượt bậc",
+      "C": "Yếu tố Sáng tạo của Daniel Pink",
+      "D": "Yếu tố Xung đột lịch trình theo Thamhain & Wilemon"
+    },
+    "answer": "A",
+    "explanation": "Herzberg phân biệt Hygiene Factors (lương, điều kiện làm việc, chính sách công ty: thiếu thì bất mãn, đủ thì trung tính) với Motivators (công việc ý nghĩa, ghi nhận, trách nhiệm, thăng tiến: trực tiếp thúc đẩy cống hiến)."
+  },
+  {
+    "id": 52,
+    "topic": "Công cụ, Đội nhóm & Giao tiếp",
+    "question": "Khi hai thành viên kỹ thuật bất đồng gay gắt về kiến trúc API làm ảnh hưởng tiến độ, theo mô hình giải quyết xung đột Thomas–Kilmann, cách ứng xử nào của PM mang lại giải pháp bền vững (win–win) nhất?",
+    "options": {
+      "A": "Né tránh (Avoiding): phớt lờ sự việc và để hai người tự xử lý riêng",
+      "B": "Công khai đưa hai người ra nhóm chat chung để cả công ty bỏ phiếu cảm tính",
+      "C": "Áp đặt / Cạnh tranh (Competing / Forcing): lập tức chọn ý của người thâm niên cao hơn và cấm tranh luận thêm",
+      "D": "Hợp tác / Giải quyết vấn đề (Collaborating / Problem-solving): tìm nguyên nhân gốc, tổ chức trao đổi thẳng thắn dựa trên tiêu chí kỹ thuật để cùng thống nhất phương án tối ưu"
+    },
+    "answer": "D",
+    "explanation": "Trong 5 chế độ Thomas–Kilmann, Hợp tác / Giải quyết vấn đề (Collaborating) hướng vào phân tích dữ liệu & mục tiêu chung để đạt đồng thuận bền vững nhất. Né tránh chỉ hoãn vấn đề; Áp đặt chỉ thích hợp trong tình huống khẩn cấp."
+  },
+  {
+    "id": 53,
+    "topic": "Công cụ, Đội nhóm & Giao tiếp",
+    "question": "Quy tắc bắt buộc khi xây dựng Ma trận phân bổ trách nhiệm RACI là mỗi hàng công việc phải có yếu tố nào sau đây?",
+    "options": {
+      "A": "Có ít nhất ba người giữ vai trò A (Accountable) để chia đều trách nhiệm phê duyệt",
+      "B": "Tất cả thành viên trong công ty phải giữ vai trò C (Consulted) trước khi triển khai",
+      "C": "Có duy nhất một người giữ vai trò A (Accountable) chịu trách nhiệm giải trình cuối cùng cho công việc đó",
+      "D": "Không cần có bất kỳ vai trò R (Responsible) nào nếu đã có người C"
+    },
+    "answer": "C",
+    "explanation": "RACI gồm Responsible (trực tiếp làm), Accountable (chịu trách nhiệm giải trình/duyệt cuối cùng – BẮT BUỘC đúng 1 người trên mỗi hàng công việc để tránh đùn đẩy hoặc chồng chéo quyền hạn), Consulted (tham vấn) và Informed (được thông báo)."
+  },
+  {
+    "id": 54,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Phát biểu nào diễn đạt ĐÚNG tinh thần của Định luật Brooks (Fred Brooks, 1975) trong quản lý dự án phần mềm?",
+    "options": {
+      "A": "Phần mềm có số dòng mã càng ít thì chi phí kiểm thử đơn vị càng tăng theo hàm mũ",
+      "B": "Mỗi lập trình viên mới tuyển vào sẽ giúp rút ngắn ngay thời gian hoàn thành theo tỷ lệ nghịch",
+      "C": "Thêm nhân lực mới vào một dự án phần mềm đã bị trễ tiến độ sẽ làm dự án trễ thêm nữa",
+      "D": "9 người hợp lực có thể sinh ra một em bé trong đúng 1 tháng"
+    },
+    "answer": "C",
+    "explanation": "Brooks' Law ('Adding manpower to a late software project makes it later') chỉ ra người cũ phải dừng việc để hướng dẫn người mới (ramp-up) và số kênh giao tiếp n(n−1)/2 tăng vọt, khiến tốc độ ngắn hạn bị chậm đi."
+  },
+  {
+    "id": 55,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Trong Quản lý giá trị thu được (EVM), ba đại lượng đầu vào cơ bản PV, EV và AC lần lượt thể hiện điều gì?",
+    "options": {
+      "A": "PV: Tổng số dòng code; EV: Số lỗi phát hiện sau kiểm thử; AC: Số thành viên tham gia Sprint",
+      "B": "PV: Lợi nhuận ròng; EV: Tiền lương thưởng cuối năm; AC: Quỹ dự phòng quản lý ngoài hợp đồng",
+      "C": "PV: Chi phí thực tế đã chi; EV: Ngân sách dự kiến cả dự án; AC: Giá trị kỳ vọng sau thuế",
+      "D": "PV: Chi phí kế hoạch cho công việc dự kiến xong; EV: Giá trị kế hoạch của công việc thực sự hoàn thành; AC: Chi phí thực tế đã chi"
+    },
+    "answer": "D",
+    "explanation": "Trong EVM: Planned Value (PV) là ngân sách được phê duyệt cho công việc theo lịch trình tới mốc báo cáo; Earned Value (EV) là giá trị dự toán của khối lượng thực sự đã xong; Actual Cost (AC) là chi phí thực tế bỏ ra."
+  },
+  {
+    "id": 56,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Một dự án phần mềm có tổng ngân sách cơ sở BAC = 200 triệu. Tại cuối tuần 6 ghi nhận PV = 100 triệu, EV = 80 triệu và AC = 90 triệu. Kết luận nào ĐÚNG theo EVM?",
+    "options": {
+      "A": "SPI = 1,25 và CPI = 1,12: dự án vượt tiến độ và đang tiết kiệm ngân sách",
+      "B": "SPI = 0,80 và CPI ≈ 0,89: dự án đang chậm tiến độ và vượt chi phí; EAC dự báo ≈ 225 triệu",
+      "C": "SPI = 0,80 và CPI = 1,00: dự án chậm tiến độ nhưng chi tiêu đúng dự toán",
+      "D": "CV = +10 triệu và SV = +20 triệu: hiệu suất tốt hơn kế hoạch ban đầu"
+    },
+    "answer": "B",
+    "explanation": "SPI = EV/PV = 80/100 = 0,80 (< 1 nên chậm tiến độ); CPI = EV/AC = 80/90 ≈ 0,89 (< 1 nên vượt chi phí); với xu hướng hiệu suất tiếp diễn, EAC = BAC / CPI = 200 / (80/90) = 225 triệu."
+  },
+  {
+    "id": 57,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Tại tuần 6 của dự án website bán hàng, các số liệu EVM là BAC = 187,1 triệu, EV = 74 triệu và AC = 92 triệu. Chỉ số hiệu suất cần đạt cho phần việc còn lại TCPI (theo BAC) xấp xỉ bao nhiêu và mang ý nghĩa gì?",
+    "options": {
+      "A": "TCPI ≈ 0,80 – phần việc còn lại chỉ cần giữ nguyên tốc độ chi tiêu hiện tại là kịp BAC",
+      "B": "Không tính được TCPI vì đề bài chưa cho biết giá trị PV",
+      "C": "TCPI ≈ 0,92 – dự án chắc chắn tiết kiệm được thêm 18 triệu khi kết thúc",
+      "D": "TCPI ≈ 1,19 – mỗi đồng còn lại phải tạo ra 1,19 đồng giá trị, cao hơn nhiều so với CPI hiện tại (0,80) nên ngân sách BAC khó khả thi"
+    },
+    "answer": "D",
+    "explanation": "TCPI(BAC) = (BAC − EV)/(BAC − AC) = (187,1 − 74)/(187,1 − 92) = 113,1 / 95,1 ≈ 1,19. Trong khi CPI hiện tại mới đạt 74/92 ≈ 0,80, đòi hỏi tăng lên 1,19 là tín hiệu rõ ràng cần rà soát lại dự toán/kế hoạch."
+  },
+  {
+    "id": 58,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Giả sử dự án có BAC = 500 triệu, đã hoàn thành khối lượng có EV = 200 triệu với chi phí thực AC = 220 triệu. Nếu nguyên nhân vượt chi phí vừa qua là sự cố cá biệt không lặp lại và phần việc còn lại sẽ thực hiện đúng đơn giá kế hoạch ban đầu, tổng chi phí ước tính khi hoàn thành (EAC) là bao nhiêu?",
+    "options": {
+      "A": "500 triệu đồng",
+      "B": "520 triệu đồng",
+      "C": "550 triệu đồng",
+      "D": "480 triệu đồng"
+    },
+    "answer": "B",
+    "explanation": "Khi sai lệch đã qua là cá biệt (phần việc còn lại làm theo đúng đơn giá dự toán ban đầu), công thức là EAC = AC + (BAC − EV) = 220 + (500 − 200) = 520 triệu. (Chỉ dùng BAC/CPI = 550 triệu khi giả định hiệu suất xấu tiếp diễn)."
+  },
+  {
+    "id": 59,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Khi nhận được một yêu cầu thay đổi làm ảnh hưởng đến Đường cơ sở phạm vi hoặc chi phí đã duyệt, hành động ĐÚNG quy trình Kiểm soát thay đổi tích hợp (Integrated Change Control) của PM là gì?",
+    "options": {
+      "A": "Từ chối thẳng mọi yêu cầu thay đổi từ khách hàng để bảo vệ kế hoạch gốc",
+      "B": "Giao ngay cho lập trình viên thực hiện lặng lẽ để lấy lòng khách hàng",
+      "C": "Ghi nhận vào Nhật ký thay đổi (Change Log), phân tích tác động lên phạm vi–tiến độ–chi phí–rủi ro rồi trình Ban kiểm soát thay đổi (CCB) xem xét phê duyệt",
+      "D": "Cho phép bất kỳ thành viên nào tự sửa đường cơ sở phạm vi trên Confluence mà không cần báo cáo"
+    },
+    "answer": "C",
+    "explanation": "Quy trình Kiểm soát thay đổi tích hợp (PMBOK §4.6) không cấm tuyệt đối cũng không thả nổi thay đổi: mọi đề xuất đều phải được ghi nhận (Change Log), đánh giá tác động toàn diện, đưa ra CCB phê duyệt và cập nhật lại kế hoạch/baseline nếu được duyệt."
+  },
+  {
+    "id": 60,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Phân biệt chính xác giữa Đảm bảo chất lượng (QA – Quality Assurance) và Kiểm soát chất lượng (QC – Quality Control)?",
+    "options": {
+      "A": "QC tập trung cải tiến quy trình làm việc nhóm; QA chỉ là bước chạy thử giao diện trước ngày phát hành",
+      "B": "QA do khách hàng thực hiện sau khi vận hành 1 năm; QC do nhân sự kế toán kiểm tra hóa đơn",
+      "C": "QA tập trung vào QUY TRÌNH phòng ngừa lỗi ngay từ đầu; QC tập trung kiểm tra, phát hiện lỗi trên SẢN PHẨM bàn giao cụ thể",
+      "D": "Hai khái niệm hoàn toàn đồng nhất và chỉ khác tên viết tắt trong tài liệu Agile"
+    },
+    "answer": "C",
+    "explanation": "QA (Quality Assurance) hướng vào quy trình (process-oriented) thông qua đánh giá quy trình, chuẩn lập trình, đào tạo để phòng ngừa lỗi; QC (Quality Control) hướng vào sản phẩm (deliverable-oriented) như test, code inspection để phát hiện và sửa khuyết tật."
+  },
+  {
+    "id": 61,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Trong bốn nhóm Chi phí chất lượng (Cost of Quality – CoQ), nhóm chi phí nào thường gây thiệt hại đắt đỏ nhất cho doanh nghiệp cả về tài chính lẫn uy tín?",
+    "options": {
+      "A": "Chi phí sai hỏng bên ngoài (External Failure Cost): khắc phục sự cố sau khi sản phẩm đã giao tới khách hàng, bảo hành và mất uy tín",
+      "B": "Chi phí thẩm định/đánh giá (Appraisal Cost): viết test tự động, kiểm thử trước phát hành",
+      "C": "Chi phí sai hỏng nội bộ (Internal Failure Cost): sửa lỗi phát hiện khi kiểm thử trong nội bộ",
+      "D": "Chi phí phòng ngừa (Prevention Cost): đào tạo, rà soát thiết kế, lập chuẩn quy trình"
+    },
+    "answer": "A",
+    "explanation": "Chi phí chất lượng tốt (Conformation) là Phòng ngừa + Thẩm định. Chi phí sai hỏng (Non-conformation) gồm Nội bộ và Bên ngoài – trong đó Sai hỏng bên ngoài sau khi khách đã sử dụng là tốn kém và tai hại nhất."
+  },
+  {
+    "id": 62,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Kỹ thuật nào trong 7 công cụ QC cơ bản kết hợp với phương pháp '5 Whys' (Toyota) thường được dùng để truy tìm nguyên nhân gốc rễ (Root Cause Analysis) của lỗi chất lượng?",
+    "options": {
+      "A": "Biểu đồ xương cá Ishikawa (Cause-and-Effect Diagram)",
+      "B": "Biểu đồ Gantt và Đường găng CPM",
+      "C": "Bảng tính lương nhân sự và Sổ đăng ký hợp đồng",
+      "D": "Biểu đồ Burndown của Sprint"
+    },
+    "answer": "A",
+    "explanation": "Biểu đồ xương cá Ishikawa (hay Fishbone / Cause-and-Effect) phân nhóm nguyên nhân theo các nhánh như Con người, Quy trình, Công cụ, Môi trường… giúp truy xuất nguyên nhân gốc cùng kỹ thuật hỏi '5 Whys'."
+  },
+  {
+    "id": 63,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Biểu đồ Pareto trong kiểm soát chất lượng ứng dụng nguyên lý thực nghiệm nào để ưu tiên xử lý lỗi phần mềm?",
+    "options": {
+      "A": "Quy tắc 80/20: khoảng 80% sự cố thường bắt nguồn từ khoảng 20% nguyên nhân chính, nên cần tập trung giải quyết nhóm nguyên nhân tác động lớn nhất trước",
+      "B": "Mọi loại lỗi đều có mức độ nghiêm trọng bằng nhau nên phải sửa theo thứ tự bảng chữ cái",
+      "C": "Nếu có 7 điểm liên tiếp nằm cùng một phía đường trung bình thì hệ thống đang vận hành hoàn hảo",
+      "D": "Chỉ sửa các lỗi xuất hiện dưới 1% số lượt truy cập trước khi phát hành"
+    },
+    "answer": "A",
+    "explanation": "Biểu đồ Pareto (dạng cột kết hợp đường tích lũy) dựa trên quy tắc 80/20 giúp đội dự án nhận diện 'thiểu số trọng yếu' (~20% nguyên nhân gây ra ~80% lỗi) để dồn nguồn lực khắc phục đúng trọng tâm. (7 điểm một phía là Rule of Seven của Control Chart)."
+  },
+  {
+    "id": 64,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Khi doanh nghiệp thuê ngoài phát triển một phân hệ phần mềm mà yêu cầu nghiệp vụ còn chưa rõ và dự kiến thay đổi nhiều trong quá trình làm, nhóm hợp đồng nào chuyển phần lớn rủi ro chi phí sang BÊN MUA?",
+    "options": {
+      "A": "Hợp đồng trọn gói giá cố định (Fixed Price / FFP)",
+      "B": "Không có loại nào; trong mọi hợp đồng CNTT bên bán luôn gánh 100% rủi ro chi phí",
+      "C": "Hợp đồng giá cố định có trần thưởng (FPIF) với phạt chậm tiến độ tuyệt đối",
+      "D": "Hợp đồng Chi phí cộng phí (Cost Reimbursable) hoặc Thời gian & vật tư (Time & Materials)"
+    },
+    "answer": "D",
+    "explanation": "Ở hợp đồng Giá cố định (Fixed Price), bên bán chịu phần lớn rủi ro vượt chi phí. Ngược lại, ở hợp đồng Chi phí cộng phí (CR) và Thời gian & vật tư (T&M – thường cần trần giá NTE), bên mua thanh toán theo giờ công/chi phí thực tế nên chịu phần lớn rủi ro chi phí."
+  },
+  {
+    "id": 65,
+    "topic": "Kiểm soát, Chất lượng & Kết thúc",
+    "question": "Trong giai đoạn Kết thúc dự án (Close Project or Phase), bộ việc nào sau đây là ĐẦY ĐỦ và ĐÚNG chuẩn quản lý dự án?",
+    "options": {
+      "A": "Lấy nghiệm thu chính thức, chuyển giao sản phẩm/tài liệu vận hành, đóng các hợp đồng mua sắm, tổng kết Bài học kinh nghiệm (Lessons Learned) và giải phóng nguồn lực",
+      "B": "Giải tán ngay đội ngũ để tiết kiệm chi phí, bỏ qua tài liệu bàn giao và hợp đồng",
+      "C": "Tự ý thêm một số tính năng mới chưa từng thống nhất để làm khách hàng bất ngờ vào ngày bàn giao",
+      "D": "Bắt đầu lập bảng WBS chi tiết cho toàn bộ dự án vừa mới làm xong"
+    },
+    "answer": "A",
+    "explanation": "Đóng dự án (PMBOK §4.7) gồm: hoàn tất nghiệm thu chính thức với khách hàng/sponsor, bàn giao sản phẩm & hồ sơ vận hành, thanh lý đóng hợp đồng, cập nhật Bài học kinh nghiệm (Lessons Learned) vào kho tri thức tổ chức và giải phóng nhân sự/nguồn lực."
+  },
+  {
+    "id": 66,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Theo Bản Tuyên ngôn phát triển phần mềm Agile (Agile Manifesto, 2001), cặp giá trị nào sau đây được diễn đạt ĐÚNG?",
+    "options": {
+      "A": "Phần mềm có thể chạy được hơn là tài liệu đầy đủ",
+      "B": "Quy trình và các công cụ hơn là cá nhân và sự tương tác",
+      "C": "Đàm phán dựa theo hợp đồng hơn là hợp tác với khách hàng",
+      "D": "Bám sát kế hoạch đã định hơn là đáp ứng với các thay đổi"
+    },
+    "answer": "A",
+    "explanation": "Bốn cặp giá trị của Tuyên ngôn Agile gồm: (1) Cá nhân và sự tương tác > quy trình & công cụ; (2) Phần mềm chạy được > tài liệu đầy đủ; (3) Hợp tác với khách hàng > đàm phán hợp đồng; (4) Đáp ứng với thay đổi > làm theo kế hoạch đã định."
+  },
+  {
+    "id": 67,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Câu kết luận quan trọng của Bản Tuyên ngôn Agile đối với bốn cặp giá trị cốt lõi là gì?",
+    "options": {
+      "A": "Cấm hoàn toàn việc viết tài liệu, lập kế hoạch hay ký hợp đồng trong mọi dự án Agile",
+      "B": "Chỉ coi trọng tốc độ viết mã, mọi quy trình và tương tác đều là lãng phí cần xóa bỏ",
+      "C": "Mặc dù các điều bên phải vẫn còn giá trị, nhưng chúng tôi đánh giá cao hơn các mục ở bên trái",
+      "D": "Bốn mục bên trái chỉ áp dụng cho nhóm nhỏ dưới 3 người không ký hợp đồng với khách"
+    },
+    "answer": "C",
+    "explanation": "Tuyên ngôn Agile khẳng định rõ: 'That is, while there is value in the items on the right, we value the items on the left more.' — không phủ nhận tài liệu, quy trình hay kế hoạch, nhưng ưu tiên giá trị cốt lõi ở vế trái."
+  },
+  {
+    "id": 68,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Theo 12 nguyên lý của Bản Tuyên ngôn Agile, ưu tiên cao nhất của đội ngũ phát triển là gì?",
+    "options": {
+      "A": "Hoàn tất 100% tài liệu thiết kế chi tiết trước khi viết dòng code đầu tiên",
+      "B": "Từ chối mọi yêu cầu thay đổi của khách hàng sau khi đã kết thúc tuần làm việc đầu tiên",
+      "C": "Làm hài lòng khách hàng thông qua việc chuyển giao sớm và liên tục những phần mềm có giá trị",
+      "D": "Yêu cầu lập trình viên tăng ca liên tục để đạt tiến độ ngắn hạn bất chấp kiệt sức"
+    },
+    "answer": "C",
+    "explanation": "Nguyên lý số 1 của Agile Manifesto: 'Our highest priority is to satisfy the customer through early and continuous delivery of valuable software.' (Nguyên lý khác cũng đề cao nhịp độ làm việc bền vững và hoan nghênh thay đổi)."
+  },
+  {
+    "id": 69,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Theo nguyên lý số 6 trong 12 nguyên lý Agile, phương pháp truyền tải thông tin hiệu quả và năng suất nhất bên trong một nhóm phát triển là gì?",
+    "options": {
+      "A": "Gửi biên bản PDF dài hàng trăm trang qua email hằng tháng",
+      "B": "Trò chuyện trực tiếp mặt đối mặt (Face-to-face conversation)",
+      "C": "Trao đổi gián tiếp thông qua một cấp trung gian quản lý hợp đồng",
+      "D": "Chỉ cập nhật ghi chú ngắn trên công cụ theo dõi lỗi mà không cần gặp nhau"
+    },
+    "answer": "B",
+    "explanation": "Nguyên lý 6 khẳng định trò chuyện trực tiếp (face-to-face conversation) là cách truyền đạt thông tin nhanh, chính xác và hiệu quả nhất trong và ngoài nhóm phát triển."
+  },
+  {
+    "id": 70,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Theo nguyên lý số 7 của Agile, thước đo chính xác nhất cho tiến độ thực sự của một dự án phần mềm là gì?",
+    "options": {
+      "A": "Phần mềm chạy được (Working software)",
+      "B": "Số lượng trang đặc tả yêu cầu (SRS) đã được ký nháy",
+      "C": "Tổng số giờ họp định kỳ đã tổ chức trong quý",
+      "D": "Tỷ lệ ngân sách đã giải ngân so với kế hoạch"
+    },
+    "answer": "A",
+    "explanation": "Nguyên lý 7 của Tuyên ngôn Agile nêu rõ: 'Working software is the primary measure of progress' — giá trị thực nằm ở phần mềm chạy được chứ không phải phần trăm bản vẽ hay tài liệu."
+  },
+  {
+    "id": 71,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Theo số liệu khảo sát của Standish Group được trình bày trong Bài 1 Phần II về mức độ người dùng thực sự sử dụng các tính năng phần mềm, khoảng bao nhiêu phần trăm tính năng được phát triển KHÔNG BAO GIỜ (hoặc hầu như không) được sử dụng?",
+    "options": {
+      "A": "Chỉ khoảng 5% không bao giờ được sử dụng",
+      "B": "Khoảng 20% không bao giờ được sử dụng",
+      "C": "Khoảng 57% không bao giờ được sử dụng (chỉ ~20% dùng thường xuyên/luôn luôn)",
+      "D": "Hơn 95% tính năng được người dùng cuối sử dụng mỗi ngày"
+    },
+    "answer": "C",
+    "explanation": "Biểu đồ Standish Group trong slide Phần II Bài 1 chỉ ra ~57% tính năng phần mềm không bao giờ được dùng (cùng ~19% hiếm khi dùng), chứng minh việc làm trọn gói quá nhiều tính năng suy đoán ban đầu gây lãng phí lớn."
+  },
+  {
+    "id": 72,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Trong số liệu Standish Group CHAOS (2011) so sánh tỷ lệ thành công dự án trong slide Phần II Bài 1, kết quả nào được ghi nhận?",
+    "options": {
+      "A": "Dự án theo Thác nước thành công 65%, còn Agile chỉ đạt 12%",
+      "B": "Dự án Agile có tỷ lệ thất bại hoàn toàn lên tới 86%",
+      "C": "Hai phương pháp có tỷ lệ thành công ngang bằng nhau ở mức 50%",
+      "D": "Dự án áp dụng Agile đạt tỷ lệ thành công khoảng 42%, cao gấp ba lần so với Thác nước truyền thống (~14%)"
+    },
+    "answer": "D",
+    "explanation": "Biểu đồ trong slide Bài 1 Phần II trích báo cáo CHAOS 2011: tỷ lệ dự án thành công của Agile đạt ~42% (challenged ~49%, failed ~9%) so với Waterfall chỉ đạt ~14% thành công (challenged ~57%, failed ~29%)."
+  },
+  {
+    "id": 73,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Khái niệm 'Kiểm soát quy trình thực nghiệm' (Empirical Process Control) trong bảy đặc tính của Agile dựa trên cơ sở nào?",
+    "options": {
+      "A": "Dự báo chính xác tuyệt đối mọi biến cố kỹ thuật trong suốt 3 năm ngay từ ngày đầu tiên",
+      "B": "Đưa ra quyết định dựa trên những gì thực sự quan sát được qua trải nghiệm, kiểm tra liên tục và thích nghi nhanh",
+      "C": "Tuân thủ máy móc quy trình cố định mà không cần phản hồi từ người dùng cuối",
+      "D": "Chỉ dùng mô hình toán học xác suất để thay thế hoàn toàn việc kiểm thử sản phẩm"
+    },
+    "answer": "B",
+    "explanation": "Thực nghiệm (Empiricism) cho rằng tri thức đến từ kinh nghiệm thực tế và ra quyết định dựa trên dữ liệu quan sát được trong quá trình thanh tra (inspection) và thích nghi (adaptation)."
+  },
+  {
+    "id": 74,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Thái độ nào phản ánh đúng 'Tư duy Agile' (Agile Mindset) được trình bày ở cuối Bài 1 Phần II?",
+    "options": {
+      "A": "Chấp nhận thay đổi như điều tự nhiên, coi thất bại nhỏ ở vòng lặp ngắn là cơ hội học hỏi và minh bạch thông tin",
+      "B": "Xem sự thay đổi yêu cầu là dấu hiệu thất bại và tìm người chịu trách nhiệm để quy lỗi",
+      "C": "Giữ kín vấn đề kỹ thuật trong nhóm để không làm khách hàng lo lắng trước ngày bàn giao cuối năm",
+      "D": "Chờ phê duyệt văn bản qua nhiều tầng quản lý cho mọi quyết định kỹ thuật nhỏ hằng ngày"
+    },
+    "answer": "A",
+    "explanation": "Tư duy Agile tôn trọng con người, minh bạch thay vì đổ lỗi, thích nghi với thay đổi và đón nhận phản hồi/thất bại nhỏ sớm như cơ chế học hỏi để tạo giá trị tốt nhất."
+  },
+  {
+    "id": 75,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Theo khảo sát mức độ phổ biến các phương pháp Agile (VersionOne) trích trong Bài 1 Phần II, khung làm việc nào chiếm tỷ trọng sử dụng cao nhất (khoảng 56%)?",
+    "options": {
+      "A": "Scrum",
+      "B": "Crystal Clear",
+      "C": "Extreme Programming (XP)",
+      "D": "DSDM"
+    },
+    "answer": "A",
+    "explanation": "Biểu đồ VersionOne trong slide cho thấy Scrum (chiếm ~56%, chưa kể các biến thể lai như ScrumBan/Scrum-XP) là khung triển khai Agile phổ biến nhất thế giới."
+  },
+  {
+    "id": 76,
+    "topic": "Tổng quan & Tư duy Agile",
+    "question": "Đặc điểm nào sau đây thuộc 7 đặc tính cốt lõi của Agile nhưng KHÔNG phù hợp với mô hình Thác nước truyền thống?",
+    "options": {
+      "A": "Khách hàng chỉ kiểm tra sản phẩm ở đầu và cuối dự án sau nhiều tháng chờ đợi",
+      "B": "Hoàn thành toàn bộ phân tích và thiết kế tổng thể rồi mới chuyển sang cài đặt một lần",
+      "C": "Nhóm tự tổ chức và liên chức năng (Self-organizing & Cross-functional) bàn giao theo từng tăng trưởng ngắn",
+      "D": "Đóng băng hoàn toàn tài liệu đặc tả ngay từ pha khởi tạo để tránh mọi thay đổi"
+    },
+    "answer": "C",
+    "explanation": "Bảy đặc tính của Agile trong slide gồm: Lặp, Tăng trưởng/tiến hóa, Thích nghi, Đội tự tổ chức & liên chức năng, Kiểm soát thực nghiệm, Giao tiếp mặt đối mặt và Hướng giá trị."
+  },
+  {
+    "id": 77,
+    "topic": "Tổng quan về Scrum",
+    "question": "Thuật ngữ 'Scrum' trong phát triển phần mềm có nguồn gốc ẩn dụ từ bài báo nổi tiếng của Takeuchi & Nonaka (1986) mô tả cách phối hợp của môn thể thao nào, trước khi được Ken Schwaber và Jeff Sutherland chính thức giới thiệu thành khung làm việc năm 1995?",
+    "options": {
+      "A": "Đội hình phối hợp cùng tiến về phía trước để giành bóng trong môn Bóng bầu dục (Rugby)",
+      "B": "Môn chạy tiếp sức từng chặng tách biệt trên đường chạy",
+      "C": "Môn đấu kiếm cá nhân một đối một",
+      "D": "Môn cờ vua truyền thống"
+    },
+    "answer": "A",
+    "explanation": "Takeuchi & Nonaka (1986, Harvard Business Review) dùng hình ảnh đội Rugby (cả đội gắn kết di chuyển như một khối truyền bóng qua lại) để mô tả phát triển sản phẩm linh hoạt, trái với lối 'chạy tiếp sức' tuần tự truyền thống."
+  },
+  {
+    "id": 78,
+    "topic": "Tổng quan về Scrum",
+    "question": "Khung làm việc Scrum đứng vững trên hai nền tảng lý thuyết chính nào?",
+    "options": {
+      "A": "Quản lý quan liêu phân tầng và Dự báo tuyến tính dài hạn",
+      "B": "Phân công chuyên môn hóa cứng nhắc và Giảm thiểu giao tiếp trực tiếp",
+      "C": "Ký hợp đồng giá cố định và Kiểm thử hộp đen duy nhất ở cuối dự án",
+      "D": "Kiểm soát quy trình thực nghiệm (Empiricism) và Tư duy Tinh gọn (Lean thinking)"
+    },
+    "answer": "D",
+    "explanation": "Scrum được xây dựng trên Empiricism (ra quyết định từ trải nghiệm & quan sát thực tế) kết hợp Lean thinking (giảm lãng phí và tập trung vào điều cốt yếu mang lại giá trị)."
+  },
+  {
+    "id": 79,
+    "topic": "Tổng quan về Scrum",
+    "question": "Ba trụ cột (Pillars) nâng đỡ việc kiểm soát quy trình thực nghiệm trong Scrum là gì?",
+    "options": {
+      "A": "Hoạch định, Tổ chức và Kỷ luật",
+      "B": "Product Owner, Scrum Master và Nhóm Phát triển",
+      "C": "Phạm vi, Thời gian và Ngân sách",
+      "D": "Minh bạch (Transparency), Thanh tra (Inspection) và Thích nghi (Adaptation)"
+    },
+    "answer": "D",
+    "explanation": "Ba trụ cột cốt lõi của Scrum là Transparency (Minh bạch hóa quy trình và hiện trạng sản phẩm), Inspection (Thanh tra định kỳ tiến độ/tạo tác) và Adaptation (Thích nghi kịp thời khi phát hiện sai lệch)."
+  },
+  {
+    "id": 80,
+    "topic": "Tổng quan về Scrum",
+    "question": "Năm giá trị cốt lõi (Scrum Values) tạo nên niềm tin để đội Scrum vận hành hiệu quả là gì?",
+    "options": {
+      "A": "Nhanh nhẹn, Tiết kiệm, Kỷ luật, Tuân thủ, Trung thành",
+      "B": "Tự động hóa, Tối ưu hóa, Chuẩn hóa, Bảo mật, Mở rộng",
+      "C": "Cụ thể, Đo lường được, Khả thi, Liên quan, Có thời hạn",
+      "D": "Cam kết (Commitment), Tập trung (Focus), Cởi mở (Openness), Tôn trọng (Respect) và Dũng cảm (Courage)"
+    },
+    "answer": "D",
+    "explanation": "5 Giá trị Scrum gồm: Cam kết (Commitment), Tập trung (Focus), Cởi mở (Openness), Tôn trọng (Respect) và Dũng cảm (Courage) — thường dễ nhớ bằng cụm chữ C-F-O-R-C."
+  },
+  {
+    "id": 81,
+    "topic": "Tổng quan về Scrum",
+    "question": "Quy định chuẩn về thời lượng của một Sprint trong Scrum là gì?",
+    "options": {
+      "A": "Linh hoạt kéo dài đến khi toàn bộ tính năng của dự án hoàn thành xong",
+      "B": "Chỉ kéo dài đúng 1 ngày làm việc và có 1 tuần nghỉ đệm giữa các Sprint",
+      "C": "Là hộp thời gian cố định từ 1 đến 4 tuần (tối đa 1 tháng / ≤ 30 ngày) và có độ dài nhất quán trong suốt quá trình phát triển",
+      "D": "Phải tối thiểu từ 3 đến 6 tháng để đủ thời gian làm đủ tài liệu SRS"
+    },
+    "answer": "C",
+    "explanation": "Sprint là trái tim của Scrum với khung thời gian cố định tối đa 1 tháng (thường 1–4 tuần), độ dài ổn định qua các chu kỳ để tạo nhịp dự báo và Sprint mới bắt đầu ngay sau khi Sprint trước kết thúc."
+  },
+  {
+    "id": 82,
+    "topic": "Tổng quan về Scrum",
+    "question": "Trong suốt thời gian một Sprint đang diễn ra, nguyên tắc nào ĐÚNG về việc thay đổi?",
+    "options": {
+      "A": "Có thể thay đổi Mục tiêu Sprint (Sprint Goal) hằng ngày bất cứ khi nào có ý tưởng mới",
+      "B": "Không thực hiện thay đổi làm ảnh hưởng đến Mục tiêu Sprint và không làm giảm chất lượng; phạm vi Sprint Backlog có thể làm rõ hoặc thương lượng lại với Product Owner",
+      "C": "Cho phép nới lỏng chất lượng sản phẩm (giảm chuẩn DoD) để kịp nhồi thêm tính năng mới",
+      "D": "Nghiêm cấm Nhóm Phát triển và Product Owner trao đổi với nhau trước ngày Sprint Review"
+    },
+    "answer": "B",
+    "explanation": "Trong khi Sprint đang chạy: Sprint Goal không đổi và không giảm chất lượng; tuy nhiên phạm vi công việc trong Sprint Backlog có thể được làm rõ và thương lượng lại giữa Nhóm và PO khi hiểu biết tăng lên mà vẫn đạt Sprint Goal."
+  },
+  {
+    "id": 83,
+    "topic": "Tổng quan về Scrum",
+    "question": "Ai là người duy nhất có thẩm quyền quyết định hủy bỏ một Sprint trước thời hạn, và trong trường hợp nào?",
+    "options": {
+      "A": "Scrum Master, khi thấy có một lập trình viên nghỉ ốm hai ngày",
+      "B": "Giám đốc tài chính, mỗi khi hết ngân sách cà phê tuần",
+      "C": "Product Owner, khi Mục tiêu Sprint (Sprint Goal) trở nên lỗi thời hoặc không còn giá trị",
+      "D": "Nhóm Phát triển, nếu ước lượng ban đầu bị sai lệch 10% so với dự kiến"
+    },
+    "answer": "C",
+    "explanation": "Chỉ Product Owner mới có quyền hủy bỏ một Sprint, và điều này chỉ xảy ra khi Sprint Goal trở nên lỗi thời (ví dụ thay đổi chiến lược thị trường hoặc công nghệ) khiến việc tiếp tục Sprint không còn ý nghĩa."
+  },
+  {
+    "id": 84,
+    "topic": "Tổng quan về Scrum",
+    "question": "Bốn sự kiện chính thức diễn ra bên trong hộp thời gian của một Sprint bao gồm những sự kiện nào?",
+    "options": {
+      "A": "Lập kế hoạch dự án năm, Kiểm toán nội bộ, Ký hợp đồng, Thanh lý tài sản",
+      "B": "Sprint Planning, Daily Scrum, Sprint Review và Sprint Retrospective",
+      "C": "Backlog Refinement, Planning Poker, User Acceptance Test và Release",
+      "D": "Kickoff Charter, WBS Review, Change Control Board và Lessons Learned"
+    },
+    "answer": "B",
+    "explanation": "Scrum quy định Sprint là thùng chứa bao gồm 4 sự kiện chính thức: Sprint Planning, Daily Scrum, Sprint Review và Sprint Retrospective. (Backlog Refinement là hoạt động diễn ra liên tục chứ không phải sự kiện đóng khung riêng)."
+  },
+  {
+    "id": 85,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Ai chịu trách nhiệm chính trong việc tối đa hóa giá trị sản phẩm và quản lý danh sách Product Backlog?",
+    "options": {
+      "A": "Scrum Master",
+      "B": "Nhóm đại diện khách hàng bình chọn ngẫu nhiên mỗi tuần",
+      "C": "Product Owner (chủ sở hữu sản phẩm – là một cá nhân duy nhất)",
+      "D": "Trưởng phòng kiểm thử độc lập"
+    },
+    "answer": "C",
+    "explanation": "Product Owner là một người duy nhất chịu trách nhiệm tối đa hóa giá trị của sản phẩm và quản lý Product Backlog (truyền đạt mục tiêu, sắp xếp thứ tự ưu tiên và bảo đảm Backlog minh bạch)."
+  },
+  {
+    "id": 86,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Quy mô khuyến nghị cho một nhóm phát triển / Nhóm Scrum chuẩn và hai đặc tính tổ chức cốt lõi của họ là gì?",
+    "options": {
+      "A": "Khoảng 30–50 người; phân cấp chặt chẽ theo từng phòng ban tách biệt",
+      "B": "Tối thiểu 15 lập trình viên và không cần bất kỳ kỹ năng kiểm thử nào trong nhóm",
+      "C": "Khoảng 7 ± 2 người (thường ≤ 10 người); có tính Liên chức năng (Cross-functional) và Tự tổ chức / Tự quản (Self-organizing / Self-managing)",
+      "D": "Đội 2 người hoàn toàn thụ động chờ giao từng dòng lệnh từ quản lý cấp trên"
+    },
+    "answer": "C",
+    "explanation": "Theo bài giảng Phần II Bài 3 (cùng hướng dẫn Scrum), quy mô hiệu quả vào khoảng 7±2 (hoặc ≤10 người cho toàn Scrum Team) để giữ giao tiếp mượt, có đủ mọi kỹ năng để tự tạo Increment (liên chức năng) và tự quyết định cách làm (tự tổ chức/tự quản)."
+  },
+  {
+    "id": 87,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Mô tả nào sau đây ĐÚNG về vai trò của Scrum Master trong Nhóm Scrum?",
+    "options": {
+      "A": "Là người sếp truyền thống chuyên phân công đầu việc hằng ngày và chấm công kỷ luật cho lập trình viên",
+      "B": "Là thư ký chỉ chịu trách nhiệm ghi chép biên bản họp và đặt lịch phòng họp cho công ty",
+      "C": "Là người trực tiếp quyết định thay Product Owner những tính năng nào được đưa vào sản phẩm",
+      "D": "Là người lãnh đạo phục vụ (Servant-leader) giúp mọi người hiểu và vận dụng đúng Scrum, huấn luyện đội nhóm và tháo gỡ các trở ngại (impediments)"
+    },
+    "answer": "D",
+    "explanation": "Scrum Master không phải PM kiểu ra lệnh/giao task mà là người lãnh đạo phục vụ (Servant-leader): hỗ trợ Nhóm phát triển tự quản và gỡ bỏ trở ngại, hỗ trợ Product Owner quản trị Backlog hiệu quả và thúc đẩy tổ chức hiểu đúng Scrum."
+  },
+  {
+    "id": 88,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Theo nội dung Bài 3 Phần II về sự kiện Sprint Planning Meeting, khung thời gian tối đa quy định tương ứng cho mỗi tuần của Sprint và hai phần nội dung chính của buổi họp là gì?",
+    "options": {
+      "A": "30 phút/tuần; tập trung kiểm điểm lỗi cá nhân và chấm điểm nhân viên",
+      "B": "Không giới hạn thời gian; kéo dài cho đến khi thiết kế xong toàn bộ sản phẩm 1 năm",
+      "C": "15 phút mỗi sáng; chỉ trao đổi về ngân sách hợp đồng với bộ phận kế toán",
+      "D": "2 giờ/tuần của Sprint (tức tối đa 4 giờ cho Sprint 2 tuần, 8 giờ cho Sprint 1 tháng); trả lời hai phần: Phần 1 'Làm gì' (Mục tiêu Sprint) và Phần 2 'Làm như thế nào' (Sprint Backlog)"
+    },
+    "answer": "D",
+    "explanation": "Slide Phần II Bài 3 nêu rõ Sprint Planning có khung thời gian 1 giờ mỗi phần tương ứng với 1 tuần của Sprint (tổng 2 giờ/tuần Sprint; tối đa 8 giờ cho Sprint 1 tháng), gồm phần 1 thiết lập Mục tiêu & chọn hạng mục ('Làm gì') và phần 2 lập kế hoạch tạo Increment ('Làm như thế nào')."
+  },
+  {
+    "id": 89,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Phát biểu nào ĐÚNG về quy định của cuộc họp Daily Scrum (Sprint Daily Meeting)?",
+    "options": {
+      "A": "Chỉ tổ chức vào hai ngày cuối cùng của Sprint trước buổi bàn giao",
+      "B": "Là buổi họp kéo dài 2 giờ hằng tuần để Nhóm Phát triển báo cáo tiến độ xin phê duyệt từ Ban Giám đốc",
+      "C": "Bắt buộc tất cả khách hàng bên ngoài tham dự để tranh luận giải thuật lập trình",
+      "D": "Diễn ra trong 15 phút mỗi ngày vào cùng thời gian và địa điểm để Nhóm Phát triển đồng bộ công việc và lập kế hoạch cho 24 giờ tiếp theo"
+    },
+    "answer": "D",
+    "explanation": "Daily Scrum là sự kiện cố định 15 phút mỗi ngày dành cho Nhóm Phát triển (Developers) thanh tra tiến độ hướng tới Sprint Goal và điều chỉnh kế hoạch 24 giờ tiếp theo; không phải buổi báo cáo cho cấp quản lý bên ngoài."
+  },
+  {
+    "id": 90,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Trong sự kiện Sprint Review vào cuối Sprint (khung thời gian 1 giờ/tuần Sprint), quy tắc quan trọng nào Nhóm Scrum PHẢI tuân thủ khi trình bày kết quả?",
+    "options": {
+      "A": "Không trình bày những hạng mục/tính năng chưa đạt trạng thái 'Hoàn thành' (Done); cùng Stakeholders thanh tra Increment và điều chỉnh Product Backlog",
+      "B": "Trình diễn cả những tính năng đang làm dở 50% miễn là có giao diện minh họa đẹp mắt",
+      "C": "Cấm tuyệt đối các bên liên quan (Stakeholders) tham dự hoặc góp ý phản hồi",
+      "D": "Chỉ tập trung bàn về quy trình làm việc nội bộ và cách cải thiện kỹ năng giao tiếp của nhóm"
+    },
+    "answer": "A",
+    "explanation": "Theo slide Phần II Bài 3: Sprint Review diễn ra cuối Sprint (1 giờ/tuần Sprint), có sự tham gia của Stakeholders do PO mời để thanh tra Increment và cập nhật Product Backlog. Nguyên tắc cốt lõi: KHÔNG trình bày những tính năng chưa hoàn thành (Done)."
+  },
+  {
+    "id": 91,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Sự kiện Sprint Retrospective được tổ chức vào thời điểm nào và nhằm mục đích chính gì?",
+    "options": {
+      "A": "Diễn ra ngay trước Sprint Planning để khách hàng chốt bảng giá hợp đồng mới",
+      "B": "Diễn ra sau Sprint Review và trước Sprint Planning kế tiếp (45 phút/tuần Sprint theo slide) để Nhóm thanh tra quy trình, con người, công cụ và tìm cải tiến cho Sprint sau",
+      "C": "Diễn ra mỗi sáng 15 phút nhằm giao lại toàn bộ task cho lập trình viên mới",
+      "D": "Chỉ thực hiện một lần duy nhất khi dự án chính thức đóng cửa sau nhiều năm"
+    },
+    "answer": "B",
+    "explanation": "Sprint Retrospective diễn ra sau Sprint Review (tối đa 45 phút/tuần Sprint, tức 3 giờ cho Sprint 1 tháng), nơi Nhóm Scrum nhìn lại điểm tốt, điểm cần cải thiện (kỹ thuật Glad-Sad-Mad, Speedboat…) và chốt kế hoạch cải tiến áp dụng ngay ở Sprint tiếp theo."
+  },
+  {
+    "id": 92,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Ba tạo tác (Artifacts) chính thức trong khung làm việc Scrum bao gồm những gì?",
+    "options": {
+      "A": "Project Charter, Biểu đồ Gantt và Hợp đồng bảo trì",
+      "B": "Biểu đồ xương cá, Bảng Pareto và Control Chart",
+      "C": "WBS Dictionary, RACI Matrix và Issue Log",
+      "D": "Product Backlog, Sprint Backlog và Phần tăng trưởng (Increment)"
+    },
+    "answer": "D",
+    "explanation": "Scrum chỉ quy định 3 tạo tác chính thức nhằm tối đa hóa tính minh bạch: Product Backlog (danh sách tổng thể cho sản phẩm), Sprint Backlog (kế hoạch thực hiện trong Sprint) và Increment (phần sản phẩm tăng trưởng hoàn thành)."
+  },
+  {
+    "id": 93,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Mẫu viết User Story chuẩn gồm ba thành phần được sử dụng trong Bài 4 Phần II có cấu trúc như thế nào?",
+    "options": {
+      "A": "'Là <vai trò người dùng>, tôi muốn <làm chức năng gì> để <đạt được lợi ích/giá trị gì>'",
+      "B": "'Là <lập trình viên>, tôi sẽ viết <hàm gì> bằng <ngôn ngữ gì>'",
+      "C": "'Nhờ <PM>, giao <task gì> cho <nhân viên nào> trước ngày thứ Sáu'",
+      "D": "'Nếu <hệ thống lỗi>, thì <gửi email gì> cho <bộ phận kế toán>'"
+    },
+    "answer": "A",
+    "explanation": "Cấu trúc chuẩn User Story gồm Ai (Role/Vai trò) – Muốn làm gì (Action/Feature) – Tại sao (Benefit/Value): 'Là <vai trò>, tôi muốn <làm gì> để <đạt được giá trị gì>'."
+  },
+  {
+    "id": 94,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Trong kỹ thuật ước lượng bằng Story Points và bài Planning Poker, vì sao dãy số thường dùng gần chuỗi Fibonacci (0, 1/2, 1, 2, 3, 5, 8, 13, 20, 40…) và mọi người lật lá bài cùng lúc?",
+    "options": {
+      "A": "Để ước lượng độ lớn/phức tạp tương đối (dãy giãn rộng phản ánh độ bất định tăng theo quy mô) và tránh thiên kiến bị ảnh hưởng bởi ý kiến người nói trước",
+      "B": "Mỗi 1 Story Point quy định cứng bằng đúng 1 giờ lập trình và lật bài cùng lúc để chấm điểm thưởng cá nhân",
+      "C": "Vì bộ bài Planning Poker chỉ dùng để ước lượng chi phí mua máy chủ tính bằng USD",
+      "D": "Để Product Owner có thể áp đặt con số ước lượng nhỏ nhất lên toàn đội"
+    },
+    "answer": "A",
+    "explanation": "Story Points đo quy mô, độ phức tạp và rủi ro tương đối (chứ không phải số giờ tuyệt đối); khoảng cách dãy Fibonacci tăng dần phản ánh việc hạng mục lớn càng khó đoán chính xác. Việc lật bài đồng thời tránh hiệu ứng mỏ neo tâm lý (anchoring)."
+  },
+  {
+    "id": 95,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Theo khuyến nghị trong Bài 4 Phần II, hoạt động Làm mịn Product Backlog (Backlog Refinement) nên tiêu tốn tối đa khoảng bao nhiêu phần trăm thời gian của một Sprint?",
+    "options": {
+      "A": "Đúng 0% vì tuyệt đối không được chỉnh sửa hay chia nhỏ Backlog sau ngày đầu tiên",
+      "B": "Ít nhất 50% đến 60% thời gian của Sprint",
+      "C": "Khoảng 5% đến 10% thời gian của Sprint",
+      "D": "90% thời gian của Sprint để hoàn tất toàn bộ tài liệu cho 5 năm tới"
+    },
+    "answer": "C",
+    "explanation": "Backlog Refinement (chia nhỏ, ước lượng và bổ sung chi tiết cho các hạng mục sắp làm ở Sprint tới) diễn ra liên tục và theo hướng dẫn thường không chiếm quá 5%–10% quỹ thời gian của Nhóm trong Sprint."
+  },
+  {
+    "id": 96,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Theo tiêu chí chất lượng DEEP để đánh giá một Product Backlog tốt, 4 chữ cái D-E-E-P lần lượt có nghĩa là gì?",
+    "options": {
+      "A": "Documented, Expensive, Exact, Permanent (Đầy đủ tài liệu, Đắt đỏ, Chính xác tuyệt đối, Cố định vĩnh viễn)",
+      "B": "Designed, Engineered, Encrypted, Protected (Đã thiết kế, Kỹ thuật hóa, Mã hóa, Bảo vệ)",
+      "C": "Daily, Executed, Evaluated, Published (Hằng ngày, Đã thực thi, Đã đánh giá, Đã công bố)",
+      "D": "Detailed appropriately, Estimated, Emergent, Prioritized (Chi tiết phù hợp, Đã ước lượng, Tiến hóa/Nổi lên dần, Được sắp thứ tự ưu tiên)"
+    },
+    "answer": "D",
+    "explanation": "Product Backlog tốt tuân theo chuẩn DEEP: Detailed appropriately (chi tiết dần ở phần đầu, khái quát ở phần cuối), Estimated (có ước lượng tương đối), Emergent (liên tục thích nghi/tiến hóa) và Prioritized (xếp thứ tự ưu tiên rõ ràng)."
+  },
+  {
+    "id": 97,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Tạo tác Sprint Backlog thuộc quyền sở hữu của ai và ai có quyền cập nhật nó trong suốt quá trình chạy Sprint?",
+    "options": {
+      "A": "Thuộc sở hữu độc quyền của khách hàng; khách hàng tự thêm task hằng ngày",
+      "B": "Thuộc sở hữu của Nhóm Phát triển (Developers); chỉ Nhóm Phát triển cập nhật khi có thêm hiểu biết về công việc cần làm để đạt Sprint Goal",
+      "C": "Thuộc sở hữu của Phòng nhân sự; cập nhật mỗi tháng một lần để tính thưởng",
+      "D": "Thuộc sở hữu của bên mua thầu ngoài; khóa cứng không thay đổi trong mọi tình huống"
+    },
+    "answer": "B",
+    "explanation": "Sprint Backlog là kế hoạch do Nhóm Phát triển lập ra cho chính họ nhằm đạt Sprint Goal; nó thuộc sở hữu của Nhóm Phát triển và được họ cập nhật hằng ngày khi công việc tiến triển."
+  },
+  {
+    "id": 98,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Phân biệt đúng giữa 'Định nghĩa Hoàn thành' (Definition of Done – DoD) và 'Tiêu chí chấp nhận' (Acceptance Criteria) trong Scrum?",
+    "options": {
+      "A": "DoD là bộ tiêu chuẩn chất lượng chung áp dụng cho mọi Increment/hạng mục để sẵn sàng phát hành; Acceptance Criteria là các điều kiện kiểm thử nghiệp vụ riêng biệt cho từng User Story cụ thể",
+      "B": "Acceptance Criteria áp dụng chung cho toàn công ty; DoD chỉ viết riêng cho từng dòng code khác nhau",
+      "C": "Cả hai khái niệm đều chỉ đơn giản là việc lập trình viên gõ xong code trên máy cá nhân mà chưa cần kiểm thử",
+      "D": "DoD chỉ được định nghĩa vào ngày kết thúc dự án sau khi sản phẩm đã ngừng hỗ trợ"
+    },
+    "answer": "A",
+    "explanation": "DoD (ví dụ: đã review code, vượt qua test tự động, tích hợp ổn định, đủ tài liệu phát hành) áp dụng đồng nhất cho mọi phần tăng trưởng (Increment) do cả đội thống nhất. Acceptance Criteria là các điều kiện đạt yêu cầu riêng của từng User Story cụ thể."
+  },
+  {
+    "id": 99,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Trên Biểu đồ cháy công việc của Sprint (Sprint Burndown Chart), hai trục tọa độ thường biểu diễn thông tin gì?",
+    "options": {
+      "A": "Trục hoành: Số ngày trong Sprint; Trục tung: Tổng khối lượng công việc còn lại chưa hoàn thành (Remaining Effort / Hours hoặc Story Points)",
+      "B": "Trục hoành: Ngân sách chi phí tính bằng USD; Trục tung: Số lượng thành viên tham dự cuộc họp Daily",
+      "C": "Trục hoành: Tên các khách hàng; Trục tung: Số giờ nghỉ phép của Scrum Master",
+      "D": "Trục hoành: Tỷ lệ lạm phát thị trường; Trục tung: Số lỗi phát hiện sau khi hết hạn bảo hành"
+    },
+    "answer": "A",
+    "explanation": "Sprint Burndown Chart theo dõi từng ngày trong Sprint (trục ngang) đối chiếu với lượng công việc còn lại của Sprint Backlog (trục đứng), giúp đội nhìn nhanh xem xu hướng có đang tiến về 0 kịp cuối Sprint hay không."
+  },
+  {
+    "id": 100,
+    "topic": "Nhóm, Sự kiện & Tạo tác Scrum",
+    "question": "Khi đọc Biểu đồ cháy bản phát hành (Release Burndown Chart), nếu đường tiến độ thực tế đang nằm PHÍA TRÊN đường lý tưởng (Ideal line), điều này cho biết trạng thái gì?",
+    "options": {
+      "A": "Dự án đang vượt nhanh hơn tiến độ dự kiến (Ahead of Schedule)",
+      "B": "Chất lượng mã nguồn đang đạt mức không có bất kỳ lỗi nào",
+      "C": "Toàn bộ Product Backlog đã hoàn tất 100% và có thể đóng dự án sớm",
+      "D": "Khối lượng công việc còn lại cao hơn kế hoạch lý tưởng nên dự án đang chậm tiến độ (Behind Schedule)"
+    },
+    "answer": "D",
+    "explanation": "Trên Burndown Chart, trục tung thể hiện lượng Story Points/công việc CÒN LẠI giảm dần về 0. Nếu đường thực tế nằm phía trên đường lý tưởng nghĩa là phần việc còn lại nhiều hơn mức chuẩn tại thời điểm đó → chậm tiến độ (Behind Schedule)."
+  }
+]

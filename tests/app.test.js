@@ -17,25 +17,44 @@ import { createServer } from "../server.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const QUESTIONS_PATH = path.resolve(__dirname, "../public/data/questions.json");
+const QLDA_QUESTIONS_PATH = path.resolve(__dirname, "../public/data/qlda-questions.json");
 
-test("questions.json contains 80 complete and valid questions", async () => {
-  const raw = await fs.readFile(QUESTIONS_PATH, "utf-8");
-  const questions = JSON.parse(raw);
-
-  assert.equal(questions.length, 80);
+function assertValidBank(questions, expectedCount, label) {
+  assert.equal(questions.length, expectedCount, `${label} must have ${expectedCount} questions`);
   const seenIds = new Set();
+  const seenPrompts = new Set();
+
   for (const q of questions) {
-    assert.equal(typeof q.id, "number");
-    assert.ok(!seenIds.has(q.id), `Duplicate ID ${q.id}`);
+    assert.equal(typeof q.id, "number", `${label} id must be number`);
+    assert.ok(!seenIds.has(q.id), `${label}: Duplicate ID ${q.id}`);
     seenIds.add(q.id);
-    assert.ok(q.question.length > 5, `Empty question on #${q.id}`);
+
+    assert.ok(typeof q.question === "string" && q.question.length > 5, `${label}: Empty question on #${q.id}`);
+    const stem = q.question.trim().toLowerCase();
+    assert.ok(!seenPrompts.has(stem), `${label}: Duplicate prompt on #${q.id}`);
+    seenPrompts.add(stem);
+
+    const optValues = [];
     for (const letter of OPTION_LETTERS) {
-      assert.ok(typeof q.options[letter] === "string" && q.options[letter].length > 0, `Missing option ${letter} on #${q.id}`);
+      const val = q.options?.[letter];
+      assert.ok(typeof val === "string" && val.trim().length > 0, `${label}: Missing option ${letter} on #${q.id}`);
+      optValues.push(val.trim());
     }
-    assert.ok(OPTION_LETTERS.includes(q.answer), `Invalid answer on #${q.id}`);
-    assert.ok(typeof q.topic === "string" && q.topic.length > 0);
-    assert.ok(typeof q.explanation === "string" && q.explanation.length > 10);
+    assert.equal(new Set(optValues).size, 4, `${label}: Duplicate option text on #${q.id}`);
+    assert.ok(OPTION_LETTERS.includes(q.answer), `${label}: Invalid answer on #${q.id}`);
+    assert.ok(typeof q.topic === "string" && q.topic.length > 0, `${label}: Missing topic on #${q.id}`);
+    assert.ok(typeof q.explanation === "string" && q.explanation.length > 10, `${label}: Short explanation on #${q.id}`);
   }
+}
+
+test("questions.json contains 80 complete and valid Blockchain questions", async () => {
+  const questions = JSON.parse(await fs.readFile(QUESTIONS_PATH, "utf-8"));
+  assertValidBank(questions, 80, "Blockchain");
+});
+
+test("qlda-questions.json contains 100 complete and valid QLDA questions", async () => {
+  const questions = JSON.parse(await fs.readFile(QLDA_QUESTIONS_PATH, "utf-8"));
+  assertValidBank(questions, 100, "QLDA");
 });
 
 test("validateStudentName rejects empty/short names and normalizes spacing", () => {
@@ -49,18 +68,25 @@ test("validateStudentName rejects empty/short names and normalizes spacing", () 
   assert.equal(ok.normalized, "Nguyễn Văn An");
 });
 
-test("pickRandomQuestions selects 50 unique questions from 80 without mutating input", async () => {
-  const bank = JSON.parse(await fs.readFile(QUESTIONS_PATH, "utf-8"));
-  const originalFirstId = bank[0].id;
-  const picked = pickRandomQuestions(bank, 50);
+test("pickRandomQuestions selects 50 unique questions from both 80 and 100 banks without mutating input", async () => {
+  const bcBank = JSON.parse(await fs.readFile(QUESTIONS_PATH, "utf-8"));
+  const qldaBank = JSON.parse(await fs.readFile(QLDA_QUESTIONS_PATH, "utf-8"));
 
-  assert.equal(picked.length, 50);
-  assert.equal(new Set(picked.map((q) => q.id)).size, 50);
-  assert.equal(bank[0].id, originalFirstId);
+  const originalBcFirst = bcBank[0].id;
+  const pickedBc = pickRandomQuestions(bcBank, 50);
+  assert.equal(pickedBc.length, 50);
+  assert.equal(new Set(pickedBc.map((q) => q.id)).size, 50);
+  assert.equal(bcBank[0].id, originalBcFirst);
+
+  const originalQldaFirst = qldaBank[0].id;
+  const pickedQlda = pickRandomQuestions(qldaBank, 50);
+  assert.equal(pickedQlda.length, 50);
+  assert.equal(new Set(pickedQlda.map((q) => q.id)).size, 50);
+  assert.equal(qldaBank[0].id, originalQldaFirst);
 });
 
 test("prepareQuestionItem preserves answer correctness when shuffling options", async () => {
-  const bank = JSON.parse(await fs.readFile(QUESTIONS_PATH, "utf-8"));
+  const bank = JSON.parse(await fs.readFile(QLDA_QUESTIONS_PATH, "utf-8"));
   const sample = bank[0];
   const expectedText = sample.options[sample.answer];
 
@@ -68,9 +94,15 @@ test("prepareQuestionItem preserves answer correctness when shuffling options", 
   assert.equal(prepared.options[prepared.correctAnswer], expectedText);
 });
 
-test("buildSessionQuestions and gradeAttempt compute accurate scores and breakdowns", async () => {
-  const bank = JSON.parse(await fs.readFile(QUESTIONS_PATH, "utf-8"));
-  const sessionQuestions = buildSessionQuestions(bank, { mode: "random-50", shuffleOptions: true });
+test("buildSessionQuestions supports random-50, full-bank mode, and gradeAttempt", async () => {
+  const bcBank = JSON.parse(await fs.readFile(QUESTIONS_PATH, "utf-8"));
+  const qldaBank = JSON.parse(await fs.readFile(QLDA_QUESTIONS_PATH, "utf-8"));
+
+  assert.equal(buildSessionQuestions(bcBank, { mode: "all" }).length, 80);
+  assert.equal(buildSessionQuestions(bcBank, { mode: "all-80" }).length, 80);
+  assert.equal(buildSessionQuestions(qldaBank, { mode: "all" }).length, 100);
+
+  const sessionQuestions = buildSessionQuestions(qldaBank, { mode: "random-50", shuffleOptions: true });
   assert.equal(sessionQuestions.length, 50);
 
   const selections = {};
@@ -81,7 +113,6 @@ test("buildSessionQuestions and gradeAttempt compute accurate scores and breakdo
     const wrongLetter = OPTION_LETTERS.find((l) => l !== sessionQuestions[i].correctAnswer);
     selections[sessionQuestions[i].id] = wrongLetter;
   }
-  // Last 5 left unanswered
 
   const graded = gradeAttempt(sessionQuestions, selections);
   assert.equal(graded.totalQuestions, 50);
@@ -107,9 +138,10 @@ test("index.html and app.js use relative paths for GitHub Pages compatibility", 
   assert.match(html, /href="\.\/css\/styles\.css/);
   assert.match(html, /src="\.\/js\/app\.js/);
   assert.match(appJs, /fetch\("\.\/data\/questions\.json"/);
+  assert.match(appJs, /fetch\("\.\/data\/qlda-questions\.json"/);
 });
 
-test("HTTP server serves healthz, index.html, questions.json, and blocks traversal", async () => {
+test("HTTP server serves healthz, index.html, both question banks, and blocks traversal", async () => {
   const server = createServer();
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
@@ -125,12 +157,18 @@ test("HTTP server serves healthz, index.html, questions.json, and blocks travers
     assert.equal(homeRes.status, 200);
     assert.match(homeRes.headers.get("content-type") || "", /text\/html/);
     const html = await homeRes.text();
-    assert.match(html, /Blockchain nâng cao/);
+    assert.match(html, /Blockchain/);
+    assert.match(html, /Quản lý dự án/);
 
-    const dataRes = await fetch(`${baseUrl}/data/questions.json`);
-    assert.equal(dataRes.status, 200);
-    const questions = await dataRes.json();
-    assert.equal(questions.length, 80);
+    const bcRes = await fetch(`${baseUrl}/data/questions.json`);
+    assert.equal(bcRes.status, 200);
+    const bcQuestions = await bcRes.json();
+    assert.equal(bcQuestions.length, 80);
+
+    const qldaRes = await fetch(`${baseUrl}/data/qlda-questions.json`);
+    assert.equal(qldaRes.status, 200);
+    const qldaQuestions = await qldaRes.json();
+    assert.equal(qldaQuestions.length, 100);
 
     const traversalRes = await fetch(`${baseUrl}/../server.js`);
     assert.ok(traversalRes.status === 403 || traversalRes.status === 404);

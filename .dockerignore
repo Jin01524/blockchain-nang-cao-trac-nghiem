@@ -2,5 +2,7 @@
 node_modules
 tests
 *.docx
+*.pptx
+Tài liệu ôn tập_QLDA-*
 *.log
 .DS_Store

@@ -1,15 +1,23 @@
 /**
- * Browser storage layer with safe localStorage access, active-session auto-save,
- * attempt history persistence, and JSON import/export validation.
+ * Browser storage layer with safe localStorage access, subject-scoped active-session
+ * auto-save, attempt history persistence, and JSON import/export validation.
  */
+
+export const DEFAULT_SUBJECT_ID = "blockchain";
+export const VALID_SUBJECT_IDS = ["blockchain", "qlda"];
 
 const KEYS = {
   HISTORY: "blockchain_quiz_history_v1",
   LAST_NAME: "blockchain_quiz_last_name_v1",
-  ACTIVE_SESSION: "blockchain_quiz_active_session_v1",
+  LEGACY_ACTIVE_SESSION: "blockchain_quiz_active_session_v1",
+  ACTIVE_SESSIONS: "quiz_active_sessions_v2",
 };
 
-const MAX_HISTORY_ITEMS = 100;
+const MAX_HISTORY_ITEMS = 200;
+
+export function normalizeSubjectId(subjectId) {
+  return VALID_SUBJECT_IDS.includes(subjectId) ? subjectId : DEFAULT_SUBJECT_ID;
+}
 
 function readJson(key, fallback) {
   try {
@@ -46,15 +54,33 @@ export function saveLastStudentName(name) {
   }
 }
 
-export function getHistory() {
+export function getHistory(subjectId = null) {
   const list = readJson(KEYS.HISTORY, []);
   if (!Array.isArray(list)) return [];
-  return list.filter((item) => item && typeof item.id === "string" && typeof item.studentName === "string");
+  const normalized = list
+    .filter((item) => item && typeof item.id === "string" && typeof item.studentName === "string")
+    .map((item) => ({
+      ...item,
+      subjectId: normalizeSubjectId(item.subjectId),
+    }));
+
+  if (subjectId) {
+    const targetSubject = normalizeSubjectId(subjectId);
+    return normalized.filter((item) => item.subjectId === targetSubject);
+  }
+  return normalized;
 }
 
 export function saveAttemptToHistory(attempt) {
+  const normalizedAttempt = {
+    ...attempt,
+    subjectId: normalizeSubjectId(attempt?.subjectId),
+  };
   const current = getHistory();
-  const next = [attempt, ...current.filter((item) => item.id !== attempt.id)].slice(0, MAX_HISTORY_ITEMS);
+  const next = [normalizedAttempt, ...current.filter((item) => item.id !== normalizedAttempt.id)].slice(
+    0,
+    MAX_HISTORY_ITEMS
+  );
   writeJson(KEYS.HISTORY, next);
   return next;
 }
@@ -65,45 +91,91 @@ export function deleteAttemptById(id) {
   return next;
 }
 
-export function clearAllHistory() {
-  try {
-    window.localStorage.removeItem(KEYS.HISTORY);
-  } catch {
-    // Ignore
+export function clearAllHistory(subjectId = null) {
+  if (!subjectId) {
+    try {
+      window.localStorage.removeItem(KEYS.HISTORY);
+    } catch {
+      // Ignore
+    }
+    return [];
   }
-  return [];
+  const targetSubject = normalizeSubjectId(subjectId);
+  const next = getHistory().filter((item) => item.subjectId !== targetSubject);
+  writeJson(KEYS.HISTORY, next);
+  return next;
 }
 
-export function getActiveSession() {
-  const session = readJson(KEYS.ACTIVE_SESSION, null);
+function readSessionsMap() {
+  const map = readJson(KEYS.ACTIVE_SESSIONS, null);
+  const result = map && typeof map === "object" && !Array.isArray(map) ? { ...map } : {};
+
+  // Migrate any legacy single-subject active session into "blockchain" once
+  const legacy = readJson(KEYS.LEGACY_ACTIVE_SESSION, null);
+  if (legacy && Array.isArray(legacy.questions) && legacy.questions.length > 0) {
+    if (!result.blockchain) {
+      result.blockchain = { ...legacy, subjectId: "blockchain" };
+      writeJson(KEYS.ACTIVE_SESSIONS, result);
+    }
+    try {
+      window.localStorage.removeItem(KEYS.LEGACY_ACTIVE_SESSION);
+    } catch {
+      // Ignore
+    }
+  }
+  return result;
+}
+
+export function getActiveSession(subjectId = DEFAULT_SUBJECT_ID) {
+  const target = normalizeSubjectId(subjectId);
+  const map = readSessionsMap();
+  const session = map[target];
   if (!session || !Array.isArray(session.questions) || session.questions.length === 0) {
     return null;
   }
-  return session;
+  return {
+    ...session,
+    subjectId: normalizeSubjectId(session.subjectId || target),
+  };
 }
 
-export function saveActiveSession(session) {
+export function saveActiveSession(session, explicitSubjectId = null) {
+  const target = normalizeSubjectId(explicitSubjectId || session?.subjectId);
   if (!session) {
-    clearActiveSession();
+    clearActiveSession(target);
     return;
   }
-  writeJson(KEYS.ACTIVE_SESSION, session);
+  const map = readSessionsMap();
+  map[target] = {
+    ...session,
+    subjectId: target,
+  };
+  writeJson(KEYS.ACTIVE_SESSIONS, map);
 }
 
-export function clearActiveSession() {
-  try {
-    window.localStorage.removeItem(KEYS.ACTIVE_SESSION);
-  } catch {
-    // Ignore
+export function clearActiveSession(subjectId = DEFAULT_SUBJECT_ID) {
+  const target = normalizeSubjectId(subjectId);
+  const map = readSessionsMap();
+  if (Object.hasOwn(map, target)) {
+    delete map[target];
+    writeJson(KEYS.ACTIVE_SESSIONS, map);
+  }
+  if (target === "blockchain") {
+    try {
+      window.localStorage.removeItem(KEYS.LEGACY_ACTIVE_SESSION);
+    } catch {
+      // Ignore
+    }
   }
 }
 
 /**
- * Collect distinct original question IDs that were answered incorrectly across history.
+ * Collect distinct original question IDs that were answered incorrectly for a subject.
+ * @param {string} [subjectId]
  * @returns {number[]}
  */
-export function getRecentWrongQuestionIds() {
-  const history = getHistory();
+export function getRecentWrongQuestionIds(subjectId = DEFAULT_SUBJECT_ID) {
+  const history = getHistory(subjectId);
   const wrongIds = new Set();
   const masteredIds = new Set();
 
@@ -123,7 +195,7 @@ export function getRecentWrongQuestionIds() {
 }
 
 /**
- * Compute aggregate study metrics from history.
+ * Compute aggregate study metrics from a filtered history list.
  */
 export function computeHistorySummary(history) {
   if (!Array.isArray(history) || history.length === 0) {
@@ -174,16 +246,21 @@ export function importHistoryPayload(payload) {
     return { ok: false, importedCount: 0, history: getHistory(), error: "File JSON phải chứa một mảng lịch sử hợp lệ." };
   }
 
-  const validItems = payload.filter(
-    (item) =>
-      item &&
-      typeof item === "object" &&
-      typeof item.id === "string" &&
-      typeof item.studentName === "string" &&
-      typeof item.totalQuestions === "number" &&
-      typeof item.correctCount === "number" &&
-      typeof item.completedAt === "string"
-  );
+  const validItems = payload
+    .filter(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.studentName === "string" &&
+        typeof item.totalQuestions === "number" &&
+        typeof item.correctCount === "number" &&
+        typeof item.completedAt === "string"
+    )
+    .map((item) => ({
+      ...item,
+      subjectId: normalizeSubjectId(item.subjectId),
+    }));
 
   if (validItems.length === 0) {
     return { ok: false, importedCount: 0, history: getHistory(), error: "Không tìm thấy lượt làm hợp lệ trong file JSON." };

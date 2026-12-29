@@ -104,7 +104,7 @@ export function prepareQuestionItem(question, shuffleOptions = false, rng = Math
 /**
  * Build a full quiz session item list from a question bank and mode.
  * @param {Array} bank
- * @param {{ mode?: 'random-50'|'all-80'|'wrong-only', wrongIds?: number[], shuffleOptions?: boolean, rng?: () => number }} [config]
+ * @param {{ mode?: 'random-50'|'all'|'all-80'|'all-100'|'wrong-only', wrongIds?: number[], shuffleOptions?: boolean, rng?: () => number }} [config]
  */
 export function buildSessionQuestions(bank, config = {}) {
   const {
@@ -115,7 +115,7 @@ export function buildSessionQuestions(bank, config = {}) {
   } = config;
 
   let selected = [];
-  if (mode === "all-80") {
+  if (mode === "all" || mode === "all-80" || mode === "all-100") {
     selected = shuffleArray(bank, rng);
   } else if (mode === "wrong-only") {
     const wrongSet = new Set(wrongIds);
